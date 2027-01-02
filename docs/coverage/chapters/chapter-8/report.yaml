@@ -29,9 +29,7 @@ subclauses:
   status: Supported
 - clause: '8.7'
   title: Constructors
-  status: Partially supported
-  bugs:
-  - BUG-3
+  status: Supported
 - clause: '8.8'
   title: Typed constructor calls
   status: Supported
@@ -40,9 +38,7 @@ subclauses:
   status: Supported
 - clause: '8.10'
   title: Static methods
-  status: Partially supported
-  bugs:
-  - BUG-4
+  status: Supported
 - clause: '8.11'
   title: This
   status: Supported
@@ -62,9 +58,7 @@ subclauses:
   status: Supported
 - clause: '8.16'
   title: Casting
-  status: Partially supported
-  bugs:
-  - BUG-5
+  status: Supported
 - clause: '8.17'
   title: Chaining constructors
   status: Partially supported
@@ -72,9 +66,7 @@ subclauses:
   - BUG-6
 - clause: '8.18'
   title: Data hiding and encapsulation
-  status: Partially supported
-  bugs:
-  - BUG-7
+  status: Supported
 - clause: '8.19'
   title: Constant class properties
   status: Supported
@@ -82,13 +74,10 @@ subclauses:
   title: Virtual methods
   status: Partially supported
   bugs:
-  - BUG-9
   - BUG-1
 - clause: '8.21'
   title: Abstract classes and pure virtual methods
-  status: Partially supported
-  bugs:
-  - BUG-10
+  status: Supported
 - clause: '8.22'
   title: 'Polymorphism: dynamic method lookup'
   status: Supported
@@ -99,7 +88,7 @@ subclauses:
   title: Out-of-block declarations
   status: Partially supported
   bugs:
-  - BUG-11
+  - BUG-24
 - clause: '8.25'
   title: Parameterized classes
   status: Partially supported
@@ -112,9 +101,7 @@ subclauses:
   - BUG-13
 - clause: '8.26'
   title: Interface classes
-  status: Partially supported
-  bugs:
-  - BUG-14
+  status: Supported
 - clause: 8.26.1
   title: Interface class syntax
   status: Supported
@@ -135,9 +122,7 @@ subclauses:
   status: Not applicable
 - clause: 8.26.6.1
   title: Method name conflict resolution
-  status: Partially supported
-  bugs:
-  - BUG-16
+  status: Supported
 - clause: 8.26.6.2
   title: Parameter and type declaration inheritance conflicts and resolution
   status: Partially supported
@@ -151,15 +136,13 @@ subclauses:
   - BUG-18
 - clause: 8.26.7
   title: Partial implementation
-  status: Partially supported
-  bugs:
-  - BUG-14
+  status: Supported
 - clause: 8.26.8
   title: Method default argument values
-  status: Not tested
+  status: Supported
 - clause: 8.26.9
   title: Constraint blocks, covergroups, and randomization
-  status: Not tested
+  status: Partially supported
 - clause: '8.27'
   title: Typedef class
   status: Supported
@@ -174,9 +157,7 @@ subclauses:
   status: Not applicable
 - clause: 8.30.1
   title: Overview
-  status: Not supported
-  bugs:
-  - BUG-19
+  status: Supported
 - clause: 8.30.2
   title: New()
   status: Not tested
@@ -221,10 +202,13 @@ requirements:
 - clause: '8.3'
   requirement: The final specifier :final on classes and the override specifiers :initial, :extends, :final on methods
     (A.1.2, A.2.6, A.2.7)
-  asserted_by: []
+  asserted_by:
+  - method_specifiers
+  asserted_note: method_specifiers (CompilesWithoutErrors, FinalClassExtendsClass)
   hlc_reports: 'Repro r13: class :final A; gives [SNT:PA1510] 1:6: Syntax error: mismatched input '':'' expecting
     {''static'', ''automatic'', ''this'', ''randomize'', ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}; repro
-    r19: [SNT:PA1510] 3:19: Syntax error: no viable alternative at input ''function :'' (BUG-1)'
+    r19: [SNT:PA1510] 3:19: Syntax error: no viable alternative at input ''function :''. In method_specifiers every
+    specifier is a syntax error, from [SNT:PA1510] 23:11, and every case is skipped (BUG-1)'
   status: Not supported
   findings:
   - BUG-1
@@ -245,9 +229,13 @@ requirements:
 - clause: '8.4'
   requirement: A handle cannot be incremented like a C pointer; in a handle comparison "One of the objects being
     compared shall be assignment compatible with the other."
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - undefined_class_member
+  asserted_note: undefined_class_member (ReportsIncrementOfHandle, ReportsArithmeticOnHandle, ReportsRelationalOnHandles,
+    ReportsEqualityOfUnrelatedHandles)
+  hlc_reports: '[ERR:CP3323] 57:5: Operand "c1" has a type that the operator does not allow., 58:9 c1, 59:9 c1 and
+    60:15 e1 (the unrelated classes C and E); c1 == c2 gets no message (repro r28)'
+  status: Supported
 - clause: '8.5'
   requirement: Properties are used by qualifying them with an instance name
   asserted_by:
@@ -288,9 +276,11 @@ requirements:
     classes (with 8.4)
   asserted_by:
   - undefined_class_member
+  asserted_note: undefined_class_member (ReportsUndefinedMethodThroughThis, ReportsUndefinedMethodThroughHandle,
+    ReportsUndefinedPropertyRead, ReportsUndefinedPropertyWrite, BuiltInMethodsBind)
   hlc_reports: '[ERR:CP3048] 28:10: Function "g" is not defined for variable "this", 23:1: type definition. and 41:7
     for c; [ERR:CP3046] 45:11: Member "nope" is not defined. and 46:7 for nope2; the inherited bf and bv and the extern
-    e get no message. The .hlc passes -nobuiltin, so the legal randomize and srandom also fail to bind (TEST-2)'
+    e get no message, and this.randomize() and c.srandom(1) bind to the built-in methods (TEST-2 fixed)'
   status: Supported
   findings:
   - TEST-2
@@ -332,12 +322,12 @@ requirements:
   status: Not tested
 - clause: '8.7'
   requirement: '"A constructor shall not be declared as a static (see 8.10) or virtual method (see 8.20)."'
-  asserted_by: []
-  hlc_reports: 'Repro r11: static function new(); (line 2) and virtual function new(); (line 5) give 0 errors, 0
-    warnings (BUG-3)'
-  status: Not supported
-  findings:
-  - BUG-3
+  asserted_by:
+  - static_method_access
+  asserted_note: static_method_access (StaticConstructor, VirtualConstructor)
+  hlc_reports: '[ERR:CP3411] 61:10: The qualifier or direction of "new" is not allowed. and 64:11 (repro r11: 2:10
+    and 5:11)'
+  status: Supported
 - clause: '8.8'
   requirement: A typed constructor call test_cls::new creates an object of the named type, which shall be assignment
     compatible with the target
@@ -374,13 +364,12 @@ requirements:
     error"; "Static methods cannot be virtual."
   asserted_by:
   - static_method_access
-  asserted_note: (non-static properties, inherited ones, method calls, named events and this; not a virtual static
-    method)
+  asserted_note: static_method_access (non-static properties, inherited ones, method calls, named events and this,
+    and VirtualStaticMethod)
   hlc_reports: '[ERR:CP3410] ... is not static and requires an object, for each non-static member and for this used
-    in a static method (run 1118). Repro r12''s virtual static function (line 6) was not checked again (BUG-4)'
-  status: Partially supported
-  findings:
-  - BUG-4
+    in a static method (run 1118); [ERR:CP3411] 68:18: The qualifier or direction of "vs" is not allowed. (repro r12:
+    6:18)'
+  status: Supported
 - clause: '8.11'
   requirement: this refers to the current object's members, here a property shadowed by an argument
   asserted_by:
@@ -391,10 +380,13 @@ requirements:
   requirement: '"The this keyword shall only be used as type(this) (see 6.23) or within non-static class methods,
     constraints, inlined constraint methods, or covergroups embedded within classes (see 19.4); otherwise, an error
     shall be issued."'
-  asserted_by: []
-  hlc_reports: 'Repro r12 line 4: [ERR:CP3410] 4:35: "this" is not static and requires an object. for this.x in
-    a static method'
-  status: Not tested
+  asserted_by:
+  - static_method_access
+  asserted_note: static_method_access (ThisHandle, ThisInStaticPropertyInitializer)
+  hlc_reports: '[ERR:CP3410] 43:7: "this" is not static and requires an object. for this in a static method (repro
+    r12 line 4: 4:35); [ERR:CP3408] 69:18: Keyword this cannot be used here (see "Q3"). for this in a static property''s
+    initializer (repro r26: 3:18)'
+  status: Supported
 - clause: '8.12'
   requirement: Assigning a handle copies the handle, not the object
   asserted_by:
@@ -471,11 +463,12 @@ requirements:
 - clause: '8.16'
   requirement: '"It shall be illegal to directly assign a variable of a superclass type to a variable of one of
     its subclass types."'
-  asserted_by: []
-  hlc_reports: 'Repro r16: s = b; (line 11) gives 0 errors, 0 warnings (BUG-5)'
-  status: Not supported
-  findings:
-  - BUG-5
+  asserted_by:
+  - undefined_class_member
+  asserted_note: undefined_class_member (ReportsSuperclassHandleAssignedToSubclass)
+  hlc_reports: '[ERR:CP3270] 78:9: "b" cannot be assigned to "c", their types are not compatible. b = c and $cast(c,
+    b) get no message (repro r16: 11:9)'
+  status: Supported
 - clause: '8.16'
   requirement: $cast on class handles succeeds or fails depending on the object
   asserted_by: []
@@ -496,8 +489,12 @@ requirements:
 - clause: '8.17'
   requirement: The default keyword in a constructor argument list, in super.new(default) and in the extends specifier,
     with its rules
-  asserted_by: []
-  hlc_reports: 'Repro r25: every default is a syntax error, [SNT:PA1510] at 5:15, 6:14, 9:18 and 12:15 (BUG-6)'
+  asserted_by:
+  - default_constructor_argument
+  asserted_note: default_constructor_argument (CompilesWithoutErrors, DefaultExpandsToSuperclassArguments,
+    SuperNewWithDefaultCallsSuperclassConstructor, ExtendsSpecifierWithDefault)
+  hlc_reports: 'Repro r25: every default is a syntax error, [SNT:PA1510] at 5:15, 6:14, 9:18 and 12:15; the same
+    in default_constructor_argument (24:15, 25:14, 28:18), where every case is skipped (BUG-6)'
   status: Not supported
   findings:
   - BUG-6
@@ -519,11 +516,12 @@ requirements:
 - clause: '8.18'
   requirement: '"It shall be an error to define members to be both local and protected or to duplicate any of the
     other modifiers."'
-  asserted_by: []
-  hlc_reports: 'Repro r18: local protected int a; and local local int b; give 0 errors, 0 warnings (BUG-7)'
-  status: Not supported
-  findings:
-  - BUG-7
+  asserted_by:
+  - illegal_member_access
+  asserted_note: illegal_member_access (ReportsLocalAndProtectedTogether, ReportsRepeatedLocal)
+  hlc_reports: '[ERR:CP3411] 60:23: The qualifier or direction of "lp" is not allowed. and 61:19 ll (repro r18:
+    2:23 and 3:19)'
+  status: Supported
 - clause: '8.19'
   requirement: 'A global constant: a const property with an initial value'
   asserted_by:
@@ -547,9 +545,12 @@ requirements:
   status: Not tested
 - clause: '8.19'
   requirement: '"an instance constant cannot be declared static"'
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - static_method_access
+  asserted_note: static_method_access (StaticInstanceConstant)
+  hlc_reports: '[ERR:CP3411] 74:20: The qualifier or direction of "k" is not allowed. (repro r27: 2:20); the static
+    global constant g and the instance constant i get no message'
+  status: Supported
 - clause: '8.20'
   requirement: A virtual method in a subclass overrides the base method
   asserted_by:
@@ -568,17 +569,20 @@ requirements:
   status: Supported
 - clause: '8.20'
   requirement: The return type of a virtual function override shall be a matching type or a derived class type
-  asserted_by: []
-  hlc_reports: 'Repro r08: virtual function string g() overriding bit g() gets no message; the control line 7 gets
-    [ERR:CP3412] 7:11 (BUG-9)'
-  status: Not supported
-  findings:
-  - BUG-9
+  asserted_by:
+  - method_signature_mismatch
+  asserted_note: method_signature_mismatch (ReportsOverrideWithUnrelatedReturnType)
+  hlc_reports: '[ERR:CP3412] 47:11: Method "r1" does not match the virtual method it overrides, 40:11: overridden method.;
+    the derived return type of r2 gets no message (repro r08: 6:11)'
+  status: Supported
 - clause: '8.20'
   requirement: '"It is not necessary to have matching default expressions, but the presence of a default shall match."'
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - method_signature_mismatch
+  asserted_note: method_signature_mismatch (ReportsOverrideDroppingDefault, ReportsOverrideAddingDefault)
+  hlc_reports: '[ERR:CP3412] 49:11: Method "d1" does not match the virtual method it overrides, and 50:11 d2; d3,
+    with a different value, gets no message (repro r29: 6:11 and 7:11)'
+  status: Supported
 - clause: '8.20'
   requirement: Once declared virtual, a method stays virtual in every subclass that overrides it
   asserted_by: []
@@ -586,9 +590,13 @@ requirements:
   status: Not tested
 - clause: '8.20'
   requirement: The :initial, :extends and :final method specifiers and the errors they define
-  asserted_by: []
+  asserted_by:
+  - method_specifiers
+  asserted_note: method_specifiers (ExtendsSpecifierMakesMethodVirtual, InitialAndFinalDoNotMakeMethodVirtual,
+    VirtualMethodWithInitialSpecifier)
   hlc_reports: 'Repro r19: lines 3, 7, 9, 10 and 13 are syntax errors, [SNT:PA1510] 3:19: Syntax error: no viable
-    alternative at input ''function :'' (BUG-1)'
+    alternative at input ''function :''. method_specifiers holds only legal specifiers; each is a syntax error and
+    every case is skipped (BUG-1)'
   status: Not supported
   findings:
   - BUG-1
@@ -609,11 +617,12 @@ requirements:
 - clause: '8.21'
   requirement: '"all pure virtual methods shall have overridden implementations in order to be extended by a non-abstract
     class"'
-  asserted_by: []
-  hlc_reports: 'Repro r20: the non-abstract B leaves p unimplemented; 0 errors, 0 warnings (BUG-10)'
-  status: Not supported
-  findings:
-  - BUG-10
+  asserted_by:
+  - illegal_inheritance
+  asserted_note: illegal_inheritance (ReportsUnimplementedPureVirtualMethod)
+  hlc_reports: '[ERR:CP3414] 61:1: "p" is declared but has no body, 59:16: declaration.; StillAbs and WithImpl get
+    no message (repro r20: 4:1)'
+  status: Supported
 - clause: '8.22'
   requirement: A variable of an abstract class type holds subclass objects; a virtual call uses the subclass method
   asserted_by:
@@ -660,11 +669,12 @@ requirements:
 - clause: '8.24'
   requirement: '"If a default argument value is specified in the out-of-block declaration, then there shall be a
     syntactically identical default argument value specified in the prototype."'
-  asserted_by: []
-  hlc_reports: 'Repro r21 line 8: default 2 against the prototype''s 1 gets no message (BUG-11)'
-  status: Not supported
-  findings:
-  - BUG-11
+  asserted_by:
+  - method_signature_mismatch
+  asserted_note: method_signature_mismatch (ReportsOutOfBlockDefaultChanged)
+  hlc_reports: '[ERR:CP3415] 62:1: The body of "dv" does not match its extern declaration,; oob::ds, with the same
+    default, gets no message (repro r21: 8:1)'
+  status: Supported
 - clause: '8.24'
   requirement: '"An out-of-block declaration shall be declared in the same scope as the class declaration and shall
     follow the class declaration."'
@@ -682,9 +692,15 @@ requirements:
 - clause: '8.24'
   requirement: A return type defined in the class needs the class scope; an identifier shall resolve to the same
     declaration in the prototype and in the body
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - method_signature_mismatch
+  asserted_note: method_signature_mismatch (OutOfBlockReturnTypeQualifiedByClass, ReportsOutOfBlockReturnTypeWithoutClassScope)
+  hlc_reports: oob::T in the body of oob::rs binds to the typedef of oob; the unqualified T in the body of oob::rt
+    (line 64) also binds to it, with no message, and ReportsOutOfBlockReturnTypeWithoutClassScope is skipped (repro
+    r30, BUG-24)
+  status: Partially supported
+  findings:
+  - BUG-24
 - clause: '8.25'
   requirement: 'A parameterized class; test_cls #(34) is a specialization with its own parameter values'
   asserted_by:
@@ -755,12 +771,11 @@ requirements:
   status: Supported
 - clause: '8.26'
   requirement: '"Each pure virtual method from an interface class shall have a virtual method implementation"'
-  asserted_by: []
-  hlc_reports: 'Repro r23: class C (line 5) and virtual class V (line 8) leave g unimplemented; 0 errors, 0 warnings
-    (BUG-14)'
-  status: Not supported
-  findings:
-  - BUG-14
+  asserted_by:
+  - illegal_inheritance
+  asserted_note: illegal_inheritance (ReportsUnimplementedInterfaceMethod)
+  hlc_reports: '[ERR:CP3414] 73:1: "g" is declared but has no body, 71:16: declaration. (repro r23: 5:1)'
+  status: Supported
 - clause: 8.26.1
   requirement: Interface class syntax (A.1.2, A.1.9)
   asserted_by:
@@ -849,10 +864,8 @@ requirements:
   requirement: An implementation that is not a valid override of every prototype of the same name is an error
   asserted_by:
   - 8.26.6.1--name_conflict_unresolved
-  hlc_reports: 'No message; 1 skipped case; repro r04: 0 errors, 0 warnings (BUG-16)'
-  status: Not supported
-  findings:
-  - BUG-16
+  hlc_reports: '[ERR:CP3412] 27:11: Method "hello" does not match the virtual method it overrides, 23:16: overridden method. (repro r04: 8:11)'
+  status: Supported
 - clause: 8.26.6.2
   requirement: A declaration in the subclass resolves an inherited parameter or type name collision
   asserted_by:
@@ -893,23 +906,31 @@ requirements:
 - clause: 8.26.7
   requirement: '"It shall be illegal to use an interface class to partially define a virtual class without fulfilling
     the interface class prototype requirements."'
-  asserted_by: []
-  hlc_reports: 'Repro r23 line 8: the virtual class V neither implements nor redeclares g; 0 errors (BUG-14)'
-  status: Not supported
-  findings:
-  - BUG-14
+  asserted_by:
+  - illegal_inheritance
+  asserted_note: illegal_inheritance (ReportsVirtualClassNeitherImplementingNorRedeclaring)
+  hlc_reports: '[ERR:CP3414] 75:1: "g" is declared but has no body, 71:16: declaration.; RedeclG gets no message
+    (repro r23: 8:1)'
+  status: Supported
 - clause: 8.26.8
   requirement: 'Default argument values in interface class methods: constant, and the same for every implementing
     class'
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - illegal_inheritance
+  asserted_note: illegal_inheritance (ReportsInterfaceMethodDefaultNotConstant, ReportsImplementationWithDifferentDefault)
+  hlc_reports: '[ERR:CP3321] 83:40: A constant expression is required (see "$urandom"). and [ERR:CP3412] 88:11: Method
+    "h" does not match the virtual method it overrides,; DefOk gets no message (repro r31: 2:40 and 7:11)'
+  status: Supported
 - clause: 8.26.9
   requirement: No constraint blocks or covergroups in interface classes; randomize() is legal with interface class
     handles; rand_mode and constraint_mode are not
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - undefined_class_member
+  asserted_note: undefined_class_member (ReportsRandModeOnInterfaceClassHandle, ReportsConstraintModeOnInterfaceClassHandle)
+  hlc_reports: 'ir.randomize() (line 80) gets no message; [ERR:CP3048] 81:5: Function "rand_mode" is not defined for
+    variable "ir", and 82:5 constraint_mode (repro r32: 14:5 and 15:5). Constraint blocks and covergroups in an interface
+    class are not in a test'
+  status: Partially supported
 - clause: '8.27'
   requirement: typedef class C2; lets C1 use C2 before C2 is defined, resolved in the same scope
   asserted_by:
@@ -936,12 +957,12 @@ requirements:
   status: Not tested
 - clause: 8.30.1
   requirement: '"The parameter type T shall be a class type; all other types shall result in a compiler error."'
-  asserted_by: []
-  hlc_reports: 'Repro r24: weak_reference # (int) wi; gives 0 errors and binds to ClassTypespec name:weak_reference
-    # (.T(int)) (dump line 66) (BUG-19)'
-  status: Not supported
-  findings:
-  - BUG-19
+  asserted_by:
+  - undefined_class_member
+  asserted_note: undefined_class_member (ReportsWeakReferenceOfNonClassType)
+  hlc_reports: '[ERR:CP3164] 74:20: The type given for parameter "T" is not of the required kind.; weak_reference
+    #(C) gets no message (repro r24: 4:20)'
+  status: Supported
 - clause: 8.30.1
   requirement: Weak references are cleared when the referent is weakly reachable; new(), get(), clear() and get_id()
     (8.30.2 to 8.30.5)
@@ -997,7 +1018,8 @@ findings:
     10 messages, none for line 13. Line 13 alone (repro/r19_method_specifiers/line1 3_alone/) gets the same three
     syntax errors at 5:19, 5:34 and 5:38'
   component: Parser
-  covered_by: No. New test needed
+  covered_by: 'Yes: skipped in method_specifiers (CompilesWithoutErrors, ExtendsSpecifierMakesMethodVirtual, InitialAndFinalDoNotMakeMethodVirtual,
+    VirtualMethodWithInitialSpecifier, FinalClassExtendsClass)'
 - id: BUG-2
   title: A class method declared with a static lifetime is accepted
   clause: '8.6'
@@ -1018,7 +1040,9 @@ findings:
   expected: '"A constructor shall not be declared as a static (see 8.10) or virtual method (see 8.20)."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: static_method_access (StaticConstructor, VirtualConstructor)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r11 gives [ERR:CP3411] 2:10: The qualifier or direction of "new" is not allowed. and 5:11.
+    Line 8 gives no message; both cases pass'
 - id: BUG-4
   title: A static method may be declared virtual
   clause: 8.10 (8.11)
@@ -1029,7 +1053,9 @@ findings:
   actual: 'r12: [ERR:CP3410] 4:35: "this" is not static and requires an object. and [ERR:CP3410] 5:35: "x" is not
     static and requires an object.; no message for virtual static function void v(); (line 6)'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: static_method_access (VirtualStaticMethod)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r12 also gives [ERR:CP3411] 6:18: The qualifier or direction of "v" is not allowed. Line
+    7 gives no message; the case passes'
 - id: BUG-5
   title: A superclass handle assigned directly to a subclass variable is accepted
   clause: '8.16'
@@ -1038,7 +1064,9 @@ findings:
     subclass types."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: undefined_class_member (ReportsSuperclassHandleAssignedToSubclass)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r16 gives [ERR:CP3270] 11:9: "b" cannot be assigned to "s", their types are not compatible.
+    Lines 10 and 12 give no message; the case passes'
 - id: BUG-6
   title: The IEEE 1800-2023 default constructor argument is a syntax error
   clause: '8.17'
@@ -1051,7 +1079,8 @@ findings:
     ''input'', ''output'', ...} (token list shortened), [SNT:PA1510] 6:14: Syntax error: extraneous input ''default''
     expecting '')'',, [SNT:PA1510] 9:18: Syntax error: extraneous input ''default'' expecting '')'','
   component: Parser
-  covered_by: No. New test needed
+  covered_by: 'Yes: skipped in default_constructor_argument (CompilesWithoutErrors, DefaultExpandsToSuperclassArguments,
+    SuperNewWithDefaultCallsSuperclassConstructor, ExtendsSpecifierWithDefault)'
 - id: BUG-7
   title: A member declared both local and protected, or with a duplicated modifier, is accepted
   clause: '8.18'
@@ -1060,7 +1089,9 @@ findings:
     modifiers."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_member_access (ReportsLocalAndProtectedTogether, ReportsRepeatedLocal)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r18 gives [ERR:CP3411] 2:23: The qualifier or direction of "a" is not allowed. and 3:19
+    b. Line 4 gives no message; both cases pass'
 - id: BUG-8
   title: The one assignment of an instance constant in its constructor is reported as illegal
   clause: '8.19'
@@ -1085,7 +1116,10 @@ findings:
   actual: 'Line 7 only: [ERR:CP3412] 7:11: Method "h" does not match the virtual method it overrides, 3:11: base declaration.;
     nothing for line 6'
   component: Semantic checks
-  covered_by: No. method_signature_mismatch tries argument names, counts and directions, not return types
+  covered_by: 'Yes: method_signature_mismatch (ReportsOverrideWithUnrelatedReturnType)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r08 also gives [ERR:CP3412] 6:11: Method "g" does not match the virtual method it overrides,;
+    the case passes. Return types of different kinds, and class types that are not derived, are compared; integral
+    types of different widths or signing are not'
 - id: BUG-10
   title: A non-abstract class that leaves a pure virtual method unimplemented is accepted
   clause: '8.21'
@@ -1095,7 +1129,9 @@ findings:
     overridden implementations in order to be extended by a non-abstract class."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_inheritance (ReportsUnimplementedPureVirtualMethod)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r20 gives [ERR:CP3414] 4:1: "p" is declared but has no body,. Lines 6 and 8-9 give no message;
+    the case passes'
 - id: BUG-11
   title: An out-of-block default argument value that differs from the prototype's is accepted
   clause: '8.24'
@@ -1106,7 +1142,9 @@ findings:
   actual: 'Line 7 only: [ERR:CP3090] 7:1: Task or function "f" is defined more than once, 6:1: previous definition.; nothing
     for line 8'
   component: Semantic checks
-  covered_by: No. method_signature_mismatch tries an omitted default, not a different one
+  covered_by: 'Yes: method_signature_mismatch (ReportsOutOfBlockDefaultChanged)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r21 also gives [ERR:CP3415] 8:1: The body of "g" does not match its extern declaration,. Line
+    9 gives no message; the case passes'
 - id: BUG-12
   title: A class that extends a specialization is bound to the generic class definition
   clause: '8.25'
@@ -1142,7 +1180,9 @@ findings:
     define a virtual class without fulfilling the interface class prototype requirements."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_inheritance (ReportsUnimplementedInterfaceMethod, ReportsVirtualClassNeitherImplementingNorRedeclaring)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r23 gives [ERR:CP3414] 5:1: "g" is declared but has no body, and 8:1. Lines 11-14 give no
+    message; both cases pass'
 - id: BUG-15
   title: Implementing or extending a forward typedef of an interface class is accepted
   clause: 8.26.4
@@ -1154,7 +1194,8 @@ findings:
     or extended."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: 'Yes: skipped in 8.26.4--illegal_forward_def_implements (ReportsImplementingForwardTypedef )'
+  covered_by: 'Yes: 8.26.4--illegal_forward_def_implements (ReportsImplementingForwardTypedef) and illegal_inheritance
+    (ReportsClassImplementingForwardTypedef, ReportsInterfaceClassExtendingForwardTypedef)'
   fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): ReportsImplementingForwardTypedef passes, and illegal_inheritance
     checks both forms'
 - id: BUG-16
@@ -1166,7 +1207,9 @@ findings:
     a valid override of the prototype of IntfBaseB::funcBase, so an error shall occur."'
   actual: '0 errors, 0 warnings. It may share its cause with BUG-9: return types are not compared'
   component: Semantic checks
-  covered_by: 'Yes: skipped in 8.26.6.1--name_conflict_unresolved (ReportsHelloOverrideMismatch)'
+  covered_by: 'Yes: 8.26.6.1--name_conflict_unresolved (ReportsHelloOverrideMismatch)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r04 gives [ERR:CP3412] 8:11: Method "f" does not match the virtual method it overrides,; the
+    case passes'
 - id: BUG-17
   title: An inherited parameter or type name collision that the subclass does not resolve is accepted
   clause: 8.26.6.2
@@ -1195,7 +1238,92 @@ findings:
   expected: '"The parameter type T shall be a class type; all other types shall result in a compiler error."'
   actual: '0 errors, 0 warnings; dump line 66: vpiActual: ClassTypespec name:weak_reference #(.T(int))'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: undefined_class_member (ReportsWeakReferenceOfNonClassType)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r24 gives [ERR:CP3164] 4:20: The type given for parameter "T" is not of the required kind. Line
+    5 gives no message; the case passes'
+- id: BUG-20
+  title: this in the initializer of a static property is accepted
+  clause: '8.11'
+  repro: 'r26: static int s = this.x; (line 3). Control: this.x in a non-static method (line 4)'
+  expected: '"The this keyword shall only be used as type(this) (see 6.23) or within non-static class methods, constraints,
+    inlined constraint methods, or covergroups embedded within classes (see 19.4); otherwise, an error shall be issued."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: static_method_access (ThisInStaticPropertyInitializer)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r26 gives [ERR:CP3408] 3:18: Keyword this cannot be used here (see "C"). Line 4 gives no
+    message; the case passes'
+- id: BUG-21
+  title: An instance constant declared static is accepted
+  clause: '8.19'
+  repro: 'r27: static const int k; (line 2). Controls: static const int g = 5; (line 3), and const int i; assigned
+    in new (lines 4-5)'
+  expected: '"Typically, global constants are also declared static because they are the same for all instances of
+    the class. However, an instance constant cannot be declared static because doing so would disallow all assignments
+    in the constructor."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: static_method_access (StaticInstanceConstant)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r27 gives [ERR:CP3411] 2:20: The qualifier or direction of "k" is not allowed. Lines 3-5
+    give no message; the case passes'
+- id: BUG-22
+  title: Increment, arithmetic and relational operators on class handles, and comparing unrelated handles, are accepted
+  clause: '8.4'
+  repro: 'r28: c1++; (line 8), n = c1 + 1; (line 9), c1 < c2 (line 10), c1 == e1 with the unrelated classes C and
+    E (line 11). Control: c1 == c2 (line 12)'
+  expected: 'Only equality (==, !=), case equality (===, !==), the conditional operator and assignment apply to class
+    handles; "One of the objects being compared shall be assignment compatible with the other."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: undefined_class_member (ReportsIncrementOfHandle, ReportsArithmeticOnHandle, ReportsRelationalOnHandles,
+    ReportsEqualityOfUnrelatedHandles)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r28 gives [ERR:CP3323] 8:5: Operand "c1" has a type that the operator does not allow., 9:9,
+    10:9 and 11:15 (e1). Line 12 gives no message; the four cases pass'
+- id: BUG-23
+  title: A virtual method override whose default arguments are present where the base method has none, or absent
+    where it has one, is accepted
+  clause: '8.20'
+  repro: 'r29: D::f(int a) overriding f(int a = 1) (line 6), D::g(int a = 2) overriding g(int a) (line 7). Control:
+    D2::f(int a = 5), a different value (line 10)'
+  expected: '"It is not necessary to have matching default expressions, but the presence of a default shall match."'
+  actual: 0 errors, 0 warnings. Other mismatches of an override are reported (BUG-9 aside)
+  component: Semantic checks
+  covered_by: 'Yes: method_signature_mismatch (ReportsOverrideDroppingDefault, ReportsOverrideAddingDefault)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r29 gives [ERR:CP3412] 6:11: Method "f" does not match the virtual method it overrides, and
+    7:11 (g). Line 10 gives no message; both cases pass'
+- id: BUG-24
+  title: A type declared in a class is found in the return type of an out-of-block declaration without the class scope
+  clause: '8.24'
+  repro: 'r30: function T C::g(); with typedef int T; in C (line 7). Control: function C::T C::f(); (line 6)'
+  expected: '"When the return type of the out-of-block declaration is defined within the class, the class scope resolution
+    operator shall be used to indicate the internal return type." The LRM example writes function C::T C::f();'
+  actual: 0 errors, 0 warnings; the return type of C::g binds to the typedef T of C
+  component: Name resolution
+  covered_by: 'Yes: skipped in method_signature_mismatch (ReportsOutOfBlockReturnTypeWithoutClassScope)'
+- id: BUG-25
+  title: A non-constant default in an interface class method, and an implementing default of another value, are accepted
+  clause: 8.26.8
+  repro: 'r31: pure virtual function void f(int a = $urandom); (line 2); C::g(int a = 2) implementing g(int a =
+    1) (line 7). Control: C2::g(int a = 1) (line 11)'
+  expected: '"The default expression shall be a constant expression and is evaluated in the scope containing the subroutine
+    declaration. The value of the constant expression shall be the same for all classes that implement the method."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_inheritance (ReportsInterfaceMethodDefaultNotConstant, ReportsImplementationWithDifferentDefault)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r31 gives [ERR:CP3321] 2:40: A constant expression is required (see "$urandom"). and [ERR:CP3412]
+    7:11: Method "g" does not match the virtual method it overrides,. Line 11 gives no message; both cases pass.
+    Only random number system functions are reported as not constant, and only literal defaults are compared'
+- id: BUG-26
+  title: rand_mode and constraint_mode called through an interface class handle are accepted
+  clause: 8.26.9
+  repro: 'r32: h.rand_mode(0); (line 14) and h.constraint_mode(0); (line 15) with I h; of the interface class I.
+    Control: void''(h.randomize()); (line 13)'
+  expected: '"Use of rand_mode and constraint_mode shall not be legal as a consequence of the name resolution rules
+    and the fact that interface classes are not permitted to contain data members."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: undefined_class_member (ReportsRandModeOnInterfaceClassHandle, ReportsConstraintModeOnInterfaceClassHandle)'
+  fixed: 'Local build of HLC 0.1, 2027-01-01: r32 gives [ERR:CP3048] 14:5: Function "rand_mode" is not defined for variable "h", and 15:5
+    (constraint_mode). Line 13 gives no message; both cases pass'
 - id: TEST-1
   program_case: 8.5--properties_enum / EnumTypespecBaseTypeDefaultsToInt
   program:
@@ -1213,6 +1341,8 @@ findings:
     Failed to bind and [ERR:DV4831] NullActual errors; the header calls them legal, but no case checks that the
     legal lines get no message. Without -nobuiltin (repro r07) they get no message
   fix: Drop -nobuiltin ; add a case that lines 29-32 and 42-44 get no diagnostic
+  fixed: 'Test update, 2027-01-01: -nobuiltin dropped; BuiltInMethodsBind checks that this.randomize() and c.srandom(1)
+    bind to the built-in methods, and passes'
 - id: TEST-3
   program_case: "8.9--static_properties \u2022 8.10--static_methods \u2022 8.12--assignment \u2022 8.12--shallow_copy\
     \ \u2022 8.15--super-default-new / header and failure messages"
@@ -1225,6 +1355,8 @@ findings:
   defect: They call class lifetime defaulting, default visibility, method flagging and (in 8.15--super-default-new)
     super call resolution "KNOWN COMPILER BUG"s, but every case that checks them passes with HLC 1.84
   fix: Reword them as fixed bugs, as 8.11--this already does
+  fixed: 'Test update, 2027-01-01: every header and failure message calls them fixed bugs; 8.15--super-default-new also says
+    that super.new() no longer resolves to its own constructor'
 - id: TEST-4
   program_case: 8.16--cast_func / EnumTypespecBaseTypeDefaultsToInt
   program:
@@ -1241,6 +1373,7 @@ findings:
   defect: 'The fixture''s :tags: line says 8.26.2, but the file tests 8.26.5 (interface class handle assignment
     and $cast ), as its name says; this report counts it under 8.26.5'
   fix: Change the tag to 8.26.5
+  fixed: 'Test update, 2027-01-01: the tag is 8.26.5'
 - id: OBS-1
   program: 8.27--forward_declaration
   observation: typedef class C2; is a TypedefTypespec name:C2 of kind class with no link to the class C2 (dump lines

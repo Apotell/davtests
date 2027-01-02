@@ -159,10 +159,6 @@ TEST_F(NameConflictUnresolvedTest, HelloImplementsVoidHello) {
 // as well as ihello's 'function void hello()' (Sec 8.20: an override has the same return type),
 // so the inherited name conflict is unresolved.
 TEST_F(NameConflictUnresolvedTest, ReportsHelloOverrideMismatch) {
-  GTEST_SKIP() << "HLC accepts 'class Hello implements ihello, itest' with a single 'function void hello()' "
-                  "although itest declares 'pure virtual function int hello()'; should report that Hello's "
-                  "hello is not a valid override of itest's prototype per IEEE 1800-2023 Sec 8.26.6.1. "
-                  "Fix pending.";
   EXPECT_NE(findEvent(EventType::VirtualOverrideMismatch, "hello", 27), nullptr);
 }
 

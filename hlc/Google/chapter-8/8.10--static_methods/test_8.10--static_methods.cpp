@@ -50,7 +50,7 @@
 //   - the module has exactly 1 nested ClassDefn: "test_cls"
 //   - ClassDefn "test_cls": classType vpiUserDefinedClass, has exactly 1
 //     property ("id", signed IntTypespec) with initializer Constant "0",
-//     and exactly 1 method ("next_id") -- see the KNOWN COMPILER BUG notes
+//     and exactly 1 method ("next_id") -- see the FIXED COMPILER BUGS note
 //     below for the class's lifetime, the property's visibility, and the
 //     method's "method" flag
 //   - "next_id": a Function (not a Task), public visibility, whose return
@@ -73,23 +73,18 @@
 //   - both "test_obj0.next_id()" and "test_obj1.next_id()" are
 //     FuncCalls "next_id" whose vpiPrefix is the RefObj of the
 //     handle (37.42 detail 2) and that resolve getTaskFunc() to the SAME
-//     "next_id" Function -- unlike
-//     KNOWN COMPILER BUG #6 below (ordinary "new()" never resolves
-//     getTaskFunc()), these ordinary (non-constructor) method calls DO
-//     resolve correctly, confirming that bug is specific to construction,
-//     not method-call resolution in general
+//     "next_id" Function
 //   - design-level: exactly 1 class (test_cls)
 //
-// KNOWN COMPILER BUG #1 (class lifetime defaulting), KNOWN COMPILER BUG #2
-// (property visibility defaulting), and KNOWN COMPILER BUG #4 (a method
-// declared directly in a class body is not flagged via getMethod()):
-// already confirmed independently across other chapter-8 files in this
-// suite (see hlc/Google/chapter-8/8.4--instantiation/test_8.4--instantiation.cpp,
-// hlc/Google/chapter-8/8.5--properties/test_8.5--properties.cpp, and
-// hlc/Google/chapter-8/8.6--methods/test_8.6--methods.cpp). ClassIsAutomaticByDefault,
+// FIXED COMPILER BUGS (previously tracked as KNOWN COMPILER BUG #1 class-lifetime
+// defaulting, #2 property-visibility defaulting, and #4 a method declared
+// directly in a class body not being flagged via getMethod()): all three are
+// fixed. HLC models a class with no explicit lifetime keyword as automatic; an
+// unqualified property gets vpiPublicVis (8.18: "unqualified class properties
+// and methods are public"); and every method declared in a class body has
+// getMethod() set. ClassIsAutomaticByDefault,
 // PropertyIdIsPublicByDefault, and NextIdFunctionIsRecognizedAsClassMethod
-// below assert the IEEE-mandated behavior and will FAIL until these are
-// fixed.
+// below assert this and pass.
 //
 // PROPERTY ALLOCATION SCHEME (static property "id"): per the RESOLVED
 // QUESTION established in hlc/Google/chapter-8/8.9--static_properties/test_8.9--static_properties.cpp
@@ -229,8 +224,7 @@ class ClassStaticMethodsTest : public Test {
     EXPECT_EQ(varRef->getActual<hldb::Variable>(), var);
 
     EXPECT_EQ(call->getTaskFunc(), getNextIdFunction())
-        << "'" << varName << ".next_id()' should resolve getTaskFunc() to the class's 'next_id' Function "
-        << "(contrast with KNOWN COMPILER BUG #6, where ordinary 'new()' never resolves getTaskFunc())";
+        << "'" << varName << ".next_id()' should resolve getTaskFunc() to the class's 'next_id' Function";
   }
 };
 
@@ -266,7 +260,7 @@ TEST_F(ClassStaticMethodsTest, ClassIsAutomaticByDefault) {
   const hldb::ClassDefn *const c = getTestClsDefn();
   ASSERT_NE(c, nullptr);
   EXPECT_TRUE(c->getAutomatic()) << "8.3: 'class test_cls' has no lifetime qualifier so it defaults to "
-                                    "automatic (see KNOWN COMPILER BUG #1 above)";
+                                    "automatic (FIXED COMPILER BUG, see header comment above)";
 }
 
 TEST_F(ClassStaticMethodsTest, ClassHasOnePropertyId) {
@@ -295,7 +289,7 @@ TEST_F(ClassStaticMethodsTest, PropertyIdIsPublicByDefault) {
   const hldb::Variable *const id = getPropertyId();
   ASSERT_NE(id, nullptr);
   EXPECT_EQ(id->getVisibility(), vpiPublicVis) << "8.14: 'static int id' with no visibility qualifier defaults "
-                                                  "to public (see KNOWN COMPILER BUG #2 above)";
+                                                  "to public (FIXED COMPILER BUG, see header comment above)";
 }
 
 // See the PROPERTY ALLOCATION SCHEME note at the top of this file: this
@@ -323,7 +317,7 @@ TEST_F(ClassStaticMethodsTest, NextIdFunctionIsRecognizedAsClassMethod) {
   const hldb::Function *const fn = getNextIdFunction();
   ASSERT_NE(fn, nullptr);
   EXPECT_TRUE(fn->getMethod()) << "8.10: 'next_id' is declared directly inside the class body and should be "
-                                  "flagged as a class method (see KNOWN COMPILER BUG #4 above)";
+                                  "flagged as a class method (FIXED COMPILER BUG, see header comment above)";
 }
 
 TEST_F(ClassStaticMethodsTest, NextIdFunctionIsStaticMethod) {

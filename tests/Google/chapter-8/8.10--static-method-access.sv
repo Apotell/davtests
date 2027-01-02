@@ -55,3 +55,24 @@ module top;
     x = 5;
   endfunction
 endmodule
+// Sec 8.7: a constructor cannot be static or virtual. Sec 8.10: a static method cannot be virtual.
+// Sec 8.11: this is used only in non-static methods, constraints, inline constraints and covergroups.
+class Q1;
+  static function new(); endfunction
+endclass
+class Q2;
+  virtual function new(); endfunction
+endclass
+class Q3;
+  int x;
+  virtual static function void vs(); endfunction
+  static int s = this.x;
+endclass
+// Sec 8.19: an instance constant (a const property without an initial value) cannot be static; a
+// static global constant has its value.
+class consts;
+  static const int k;
+  static const int g = 5;
+  const int i;
+  function new(); i = 1; endfunction
+endclass

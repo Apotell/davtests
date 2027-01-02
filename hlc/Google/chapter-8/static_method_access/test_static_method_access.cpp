@@ -23,6 +23,11 @@
 // In the static method f: x (40), the inherited b (41), nm() (42), this (43) and the event e (44)
 // are illegal; sx, sb and sm() (38-39) are legal. x in C::g (51) is illegal, x in the non-static
 // C::h (55) is legal.
+// Sec 8.7: "A constructor shall not be declared as a static ... or virtual method" (Q1, Q2). Sec 8.10:
+// "Static methods cannot be virtual" (Q3::vs). Sec 8.11: this is used only within non-static methods,
+// constraints, inline constraints and covergroups, so not in a static property's initializer (Q3::s).
+// Sec 8.19: "an instance constant cannot be declared static" (consts::k); consts::g and consts::i are
+// legal.
 // Arguments: static_method_access.hlc
 
 #include <hlc/Events/EventType.h>
@@ -118,6 +123,26 @@ TEST_F(StaticMethodAccessTest, NonStaticNamedEvent) {
 
 TEST_F(StaticMethodAccessTest, OutOfBlockBodyOfStaticMethod) {
   EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "x", 51, 5), nullptr);
+}
+
+TEST_F(StaticMethodAccessTest, StaticConstructor) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "new", 61, 10), nullptr);
+}
+
+TEST_F(StaticMethodAccessTest, VirtualConstructor) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "new", 64, 11), nullptr);
+}
+
+TEST_F(StaticMethodAccessTest, VirtualStaticMethod) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "vs", 68, 18), nullptr);
+}
+
+TEST_F(StaticMethodAccessTest, ThisInStaticPropertyInitializer) {
+  EXPECT_NE(findEvent(EventType::IllegalThis, 69, 18), nullptr);
+}
+
+TEST_F(StaticMethodAccessTest, StaticInstanceConstant) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "k", 74, 20), nullptr);
 }
 
 }  // namespace hlc

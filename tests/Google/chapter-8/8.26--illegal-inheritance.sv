@@ -54,3 +54,40 @@ endclass
 typedef interface class ILater;
 class ImplLater implements ILater;
 endclass
+// Sec 8.21: a non-abstract class that extends an abstract class implements its pure virtual methods.
+virtual class Abs;
+  pure virtual function void p();
+endclass
+class NoImpl extends Abs;
+endclass
+virtual class StillAbs extends Abs;
+endclass
+class WithImpl extends Abs;
+  virtual function void p(); endfunction
+endclass
+// Sec 8.26: a non-abstract class implements every method of its interface classes. Sec 8.26.7: a
+// virtual class implements them or redeclares them pure virtual.
+interface class IG;
+  pure virtual function void g();
+endclass
+class MissG implements IG;
+endclass
+virtual class PartG implements IG;
+endclass
+virtual class RedeclG implements IG;
+  pure virtual function void g();
+endclass
+// Sec 8.26.8: a default in an interface class method is a constant expression, with the same value in
+// every implementing class.
+interface class ID;
+  pure virtual function void f(int a = $urandom);
+  pure virtual function void h(int a = 1);
+endclass
+class DefImpl implements ID;
+  virtual function void f(int a = 0); endfunction
+  virtual function void h(int a = 2); endfunction
+endclass
+class DefOk implements ID;
+  virtual function void f(int a = 0); endfunction
+  virtual function void h(int a = 1); endfunction
+endclass

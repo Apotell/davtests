@@ -34,3 +34,32 @@ class derived extends base;
   function void v3(int z); endfunction
   function void nv(int a, int b); endfunction
 endclass
+// Sec 8.20: an override returns a matching type or a class derived from the base return type, and
+// has a default for an argument exactly where the base method has one (the values may differ).
+class rbase;
+  virtual function bit r1(); endfunction
+  virtual function rbase r2(); endfunction
+  virtual function void d1(int a = 1); endfunction
+  virtual function void d2(int a); endfunction
+  virtual function void d3(int a = 1); endfunction
+endclass
+class rderived extends rbase;
+  virtual function string r1(); endfunction
+  virtual function rderived r2(); endfunction
+  virtual function void d1(int a); endfunction
+  virtual function void d2(int a = 2); endfunction
+  virtual function void d3(int a = 5); endfunction
+endclass
+// Sec 8.24: a default in the out-of-block declaration is syntactically identical to the prototype's,
+// and the return type is outside the class scope, so a type declared in the class needs C::.
+class oob;
+  typedef int T;
+  extern function void dv(int a = 1);
+  extern function void ds(int a = 1);
+  extern function T rt();
+  extern function T rs();
+endclass
+function void oob::dv(int a = 2); endfunction
+function void oob::ds(int a = 1); endfunction
+function T oob::rt(); return 0; endfunction
+function oob::T oob::rs(); return 0; endfunction

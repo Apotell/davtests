@@ -19,6 +19,11 @@
 // parameter, nor shall an interface class extend a type parameter." IB, Good and R are legal.
 // Sec 8.26.4 also: "An interface class shall be declared before it is implemented or extended": ImplFwd and
 // IFwdB name IFwd when only its forward typedef precedes them. ImplLater is legal: ILater is defined first.
+// Sec 8.21 and 8.26: a non-abstract class implements the pure virtual methods it extends (NoImpl) and
+// the methods of the interface classes it implements (MissG); Sec 8.26.7: a virtual class implements
+// them or redeclares them pure virtual (PartG). StillAbs, WithImpl and RedeclG are legal. Sec 8.26.8:
+// a default in an interface class method is a constant expression (ID::f) and an implementing method
+// has the same default (DefImpl::h); DefOk is legal.
 // Arguments: illegal_inheritance.hlc
 
 #include <hlc/Events/EventType.h>
@@ -92,6 +97,26 @@ TEST_F(IllegalInheritanceTest, ImplementsInterfaceClassDefinedBefore) {
   ASSERT_NE(ts->getClassDefn(), nullptr);
   EXPECT_EQ(ts->getClassDefn()->getDefName(), std::string_view("ILater"));
   EXPECT_TRUE(ts->getClassDefn()->getIsInterfaceClass());
+}
+
+TEST_F(IllegalInheritanceTest, ReportsUnimplementedPureVirtualMethod) {
+  EXPECT_NE(findEvent(EventType::MissingImplementation, "p", 61, 1), nullptr);
+}
+
+TEST_F(IllegalInheritanceTest, ReportsUnimplementedInterfaceMethod) {
+  EXPECT_NE(findEvent(EventType::MissingImplementation, "g", 73, 1), nullptr);
+}
+
+TEST_F(IllegalInheritanceTest, ReportsVirtualClassNeitherImplementingNorRedeclaring) {
+  EXPECT_NE(findEvent(EventType::MissingImplementation, "g", 75, 1), nullptr);
+}
+
+TEST_F(IllegalInheritanceTest, ReportsInterfaceMethodDefaultNotConstant) {
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, 83, 40), nullptr);
+}
+
+TEST_F(IllegalInheritanceTest, ReportsImplementationWithDifferentDefault) {
+  EXPECT_NE(findEvent(EventType::VirtualOverrideMismatch, "h", 88, 11), nullptr);
 }
 
 }  // namespace hlc

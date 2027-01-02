@@ -10,7 +10,7 @@
 /*
 :name: cast_between_interface_classes
 :description: it should be possible to cast between implemented interface classes
-:tags: 8.26.2
+:tags: 8.26.5
 */
 module class_tb ();
 	interface class ihello;

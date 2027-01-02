@@ -18,6 +18,8 @@
 // within the classes derived from it; Sec 8.23: a nested class may access both. In
 // 8.18--illegal-member-access.sv the accesses in base itself, in its nested class inner, of
 // protected members in derived, and of public members are legal; the five below are not.
+// A.10 footnote 10: in any one declaration only one of protected or local is allowed. In class quals,
+// lp is both and ll repeats local.
 // Arguments: illegal_member_access.hlc
 
 #include <hlc/Events/EventType.h>
@@ -56,6 +58,14 @@ TEST_F(IllegalMemberAccessTest, ReportsLocalPropertyFromModule) {
 TEST_F(IllegalMemberAccessTest, ReportsProtectedMethodFromModule) {
   EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "pf", 55, 5), nullptr)
       << "a protected method of base called from a module";
+}
+
+TEST_F(IllegalMemberAccessTest, ReportsLocalAndProtectedTogether) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "lp", 60, 23), nullptr);
+}
+
+TEST_F(IllegalMemberAccessTest, ReportsRepeatedLocal) {
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "ll", 61, 19), nullptr);
 }
 
 }  // namespace hlc

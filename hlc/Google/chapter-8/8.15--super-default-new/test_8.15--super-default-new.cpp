@@ -52,25 +52,15 @@
 // extends "uvm_object" and its own explicit constructor calls
 // "super.new()", which per spec should reach that implicit constructor.
 //
-// KNOWN COMPILER BUG #8 (super call resolution, CONFIRMED here to also
-// cover constructors): uvm_object's OWN method list
-// (ClassDefn::getMethods()) contains only "print" -- no explicit Function
-// object represents its implicit default constructor anywhere in this
-// HLDB, so there is no existing, correct Function for "super.new()"'s
-// FuncCall to resolve to. Confirmed via ctest: getTaskFunc() resolves to
-// uvm_report_object's OWN constructor -- a self-reference, the exact same
-// failure shape already confirmed for "super.<ordinary method>()" in
-// chapter-8/8.15--super/test_8.15--super.cpp (where "super.incs()"
-// resolves to the calling/derived class's own override instead of the
-// base). This extends that bug's scope: it is not merely "super.<method>()
-// picks the wrong override," but more precisely "a super-qualified call
-// falls back to resolving within the CALLING class's own scope instead of
-// walking up to the base," which reproduces here even when there is no
-// explicit base method to have been confused with -- KNOWN COMPILER BUG
-// #6 (where an explicit, user-written constructor exists elsewhere but
-// resolution still fails outright, i.e. to null) remains a distinct
-// defect from this one (where resolution succeeds, just to the wrong,
-// self-referential target).
+// FIXED COMPILER BUG #8 (super call resolution): a super-qualified call
+// used to resolve within the CALLING class's own scope instead of walking up
+// to the base, so "super.new()" here resolved to uvm_report_object's OWN
+// constructor -- a self-reference. uvm_object's own method list
+// (ClassDefn::getMethods()) contains only "print": no Function represents
+// its implicit default constructor, and getTaskFunc() of "super.new()" is
+// now left unset instead of pointing back at the caller.
+// NewBodyIsSuperNewCall below asserts it is not the self-reference and
+// passes.
 //
 // This file also introduces several constructs not otherwise exercised in
 // chapter 8:
@@ -120,9 +110,9 @@
 //     IODecls (empty argument list), single-statement body (not wrapped
 //     in Begin) "super.new();" -- a FuncCall "new" whose vpiPrefix
 //     (37.42) "super" resolves to uvm_object's ClassDefn (unambiguous, since
-//     uvm_object is uvm_report_object's direct and only base) -- per KNOWN COMPILER BUG #8
-//     above, its getTaskFunc() resolves to uvm_report_object's OWN
-//     constructor instead (a self-reference); end label
+//     uvm_object is uvm_report_object's direct and only base); its
+//     getTaskFunc() is not uvm_report_object's own constructor (see the
+//     FIXED COMPILER BUG #8 note above); end label
 //     "uvm_report_object"
 //   - module "m" (declared with an ANSI, genuinely-empty port list):
 //     imports "test_pkg::*" (a wildcard PackageImport named "test_pkg"
@@ -135,8 +125,7 @@
 //     "$display(\"Hello World\");" -- a SysTaskCall
 //     "u0 = new();" -- an Assignment whose lhs RefObj resolves to the
 //     Variable "u0" (not a Net) and whose rhs is a no-argument
-//     FuncCall "new" -- see the note below for why this is NOT
-//     filed under KNOWN COMPILER BUG #6 the usual way
+//     FuncCall "new" -- see the note below
 //     "u0.print();" -- a FuncCall "print" statement with prefix
 //     RefObj "u0", resolving getTaskFunc() to uvm_object's OWN
 //     "print" Function (an ordinary, non-inherited method call here,
@@ -152,13 +141,9 @@
 // siblings). PrintIsRecognizedAsClassMethod below asserts the
 // IEEE-mandated behavior and now passes.
 //
-// "u0 = new();" is NOT filed under KNOWN COMPILER BUG #6 in the usual
-// way: that bug's established pattern is "an EXISTING, user-written
-// constructor fails to resolve." Here, uvm_object declares no
-// constructor at all -- there is no explicit Function for this call to
-// resolve to regardless, so ThirdStmtIsU0New below only documents the
-// observed value (expected null) as a neutral structural fact, not a
-// bug assertion.
+// "u0 = new();": uvm_object declares no constructor at all, so there is no
+// explicit Function for this call to resolve to; ThirdStmtIsU0New below
+// only documents the observed value (null) as a structural fact.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -430,17 +415,13 @@ TEST_F(ClassSuperDefaultNewTest, NewHasNoIODecls) {
       << "'function new ();' declares no arguments";
 }
 
-// KNOWN COMPILER BUG #8 (confirmed here for constructors too):
 // "super.new();" -- "super" unambiguously resolves to uvm_object's
 // ClassDefn (uvm_report_object's one and only base), but uvm_object
 // declares NO explicit constructor (its own method list contains only
-// "print"), so there was no existing Function for the FuncCall to
-// correctly resolve to. Confirmed via ctest: getTaskFunc() resolves to
-// uvm_report_object's OWN constructor -- a self-reference, the same
-// failure pattern as "super.incs()" in
-// chapter-8/8.15--super/test_8.15--super.cpp. The EXPECT_NE below asserts
-// this is wrong (a super-call can never correctly resolve to itself) and
-// FAILS, documenting the confirmed bug rather than assuming it.
+// "print"), so there is no Function for the FuncCall to resolve to. The
+// EXPECT_NE below asserts it does not resolve to uvm_report_object's own
+// constructor (a super-call can never correctly resolve to itself), the
+// self-reference FIXED COMPILER BUG #8 used to produce.
 TEST_F(ClassSuperDefaultNewTest, NewBodyIsSuperNewCall) {
   const hldb::Function *const ctor = getReportObjectNewFunction();
   ASSERT_NE(ctor, nullptr);
@@ -458,8 +439,8 @@ TEST_F(ClassSuperDefaultNewTest, NewBodyIsSuperNewCall) {
 
   EXPECT_NE(call->getTaskFunc(), getReportObjectNewFunction())
       << "'super.new()' must NOT resolve to uvm_report_object's own constructor -- a self-reference would be "
-         "unambiguously wrong regardless of what the correct target is (see the OPEN QUESTION note above, and "
-         "KNOWN COMPILER BUG #8's self-reference failure pattern)";
+         "unambiguously wrong regardless of what the correct target is (see the FIXED COMPILER BUG #8 note "
+         "above)";
 }
 
 TEST_F(ClassSuperDefaultNewTest, UvmReportObjectHasEndLabelUvmReportObject) {

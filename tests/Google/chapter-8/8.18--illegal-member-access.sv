@@ -55,3 +55,9 @@ module top;
     b.pf();
   end
 endmodule
+// A member cannot be both local and protected, nor repeat a qualifier.
+class quals;
+  local protected int lp;
+  local local int ll;
+  protected int ok;
+endclass

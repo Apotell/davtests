@@ -55,7 +55,7 @@
 //   - the module has exactly 1 nested ClassDefn: "test_cls"
 //   - ClassDefn "test_cls": classType vpiUserDefinedClass, has exactly 1
 //     property ("s", signed IntTypespec) with initializer Constant "24"
-//     -- see the KNOWN COMPILER BUG notes below for the class's lifetime
+//     -- see the FIXED COMPILER BUGS note below for the class's lifetime
 //     and the property's visibility
 //   - the initial process' Begin block has exactly 6 statements:
 //     "test_obj0 = new", "test_obj1 = new", "test_obj0.s = 12",
@@ -75,12 +75,12 @@
 //     declared property, not a dangling or duplicated reference
 //   - design-level: exactly 1 class (test_cls)
 //
-// KNOWN COMPILER BUG #1 (class lifetime defaulting) and KNOWN COMPILER BUG
-// #2 (property visibility defaulting): already confirmed independently
-// across every other chapter-8 file in this suite (see
-// hlc/Google/chapter-8/8.4--instantiation/test_8.4--instantiation.cpp and
-// siblings). ClassIsAutomaticByDefault and PropertySIsPublicByDefault below
-// assert the IEEE-mandated behavior and will FAIL until these are fixed.
+// FIXED COMPILER BUGS (previously tracked as KNOWN COMPILER BUG #1 class-lifetime
+// defaulting and #2 property-visibility defaulting): both are fixed. HLC models
+// a class with no explicit lifetime keyword as automatic, and an unqualified
+// property gets vpiPublicVis (8.18: "unqualified class properties and methods
+// are public"). ClassIsAutomaticByDefault and PropertySIsPublicByDefault below
+// assert this and pass.
 //
 // RESOLVED QUESTION (property allocation scheme): Variable::getAutomatic()
 // is the accessor for whether a property is per-object ("automatic", the
@@ -93,9 +93,9 @@
 // true there. Whichever way that test resolves settles this file's
 // question too: if it passes (a's getAutomatic() is genuinely true), then
 // this file's PropertySAllocationIsStatic passing is a real confirmation
-// that "static" is recognized; if it fails (matching KNOWN COMPILER BUG
-// #1/#2's pattern), then both files' "false" results are coincidental,
-// not evidence the qualifier is tracked at all.
+// that "static" is recognized; if it failed, both files' "false" results
+// would be coincidental, not evidence the qualifier is tracked at all. Both
+// pass, so the qualifier is tracked.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -275,7 +275,7 @@ TEST_F(ClassStaticPropertiesTest, ClassIsAutomaticByDefault) {
   const hldb::ClassDefn *const c = getTestClsDefn();
   ASSERT_NE(c, nullptr);
   EXPECT_TRUE(c->getAutomatic()) << "8.3: 'class test_cls' has no lifetime qualifier so it defaults to "
-                                    "automatic (see KNOWN COMPILER BUG #1 above)";
+                                    "automatic (FIXED COMPILER BUG, see header comment above)";
 }
 
 TEST_F(ClassStaticPropertiesTest, ClassHasOnePropertyS) {
@@ -304,7 +304,7 @@ TEST_F(ClassStaticPropertiesTest, PropertySIsPublicByDefault) {
   const hldb::Variable *const s = getPropertyS();
   ASSERT_NE(s, nullptr);
   EXPECT_EQ(s->getVisibility(), vpiPublicVis) << "8.14: 'static int s' with no visibility qualifier defaults "
-                                                 "to public (see KNOWN COMPILER BUG #2 above)";
+                                                 "to public (FIXED COMPILER BUG, see header comment above)";
 }
 
 // See the RESOLVED QUESTION note at the top of this file: whether this

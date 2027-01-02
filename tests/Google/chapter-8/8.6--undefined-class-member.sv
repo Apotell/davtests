@@ -46,3 +46,39 @@ module top;
     c.nope2 = 1;
   end
 endmodule
+// Sec 8.4: only equality, case equality, ?: and assignment apply to class handles, and in a comparison
+// the class of one handle is assignment compatible with the other's.
+class E; endclass
+module ops;
+  C c1, c2;
+  E e1;
+  int n;
+  initial begin
+    c1++;
+    n = c1 + 1;
+    if (c1 < c2) n = 1;
+    if (c1 == e1) n = 2;
+    if (c1 == c2) n = 3;
+  end
+endmodule
+// Sec 8.16: a superclass handle is not assigned directly to a subclass variable. Sec 8.30.1: the
+// parameter of weak_reference is a class type. Sec 8.26.9: rand_mode and constraint_mode are not
+// legal with an interface class handle; randomize is.
+interface class IR;
+  pure virtual function void r();
+endclass
+module handles;
+  B b;
+  C c;
+  IR ir;
+  weak_reference #(int) wi;
+  weak_reference #(C) wc;
+  initial begin
+    b = c;
+    c = b;
+    void'($cast(c, b));
+    void'(ir.randomize());
+    ir.rand_mode(0);
+    ir.constraint_mode(0);
+  end
+endmodule

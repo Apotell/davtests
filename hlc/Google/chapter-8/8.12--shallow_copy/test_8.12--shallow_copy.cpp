@@ -72,10 +72,9 @@
 //   - the module has exactly 1 nested ClassDefn: "test_cls"
 //   - ClassDefn "test_cls": classType vpiUserDefinedClass, has exactly 1
 //     property ("a", signed IntTypespec, no initializer) and exactly 1
-//     method ("test_method", a Task) -- see the KNOWN COMPILER BUG notes
-//     below for the property's visibility and the method's "method" flag
-//     (the class's own lifetime defaulting, formerly KNOWN COMPILER BUG
-//     #1, is asserted as a plain passing check here -- see the note below)
+//     method ("test_method", a Task) -- see the FIXED COMPILER BUGS note
+//     below for the class's lifetime, the property's visibility and the
+//     method's "method" flag
 //   - "test_method": a Task, public visibility, with exactly 1 IODecl
 //     ("val", direction input, signed IntTypespec), whose 2-statement body
 //     is `$display("test_method");` (a SysTaskCall, task-body context) and
@@ -104,22 +103,14 @@
 //     regardless of how many objects notionally exist)
 //   - design-level: exactly 1 class (test_cls)
 //
-// KNOWN COMPILER BUG #2 (property visibility defaulting) and KNOWN
-// COMPILER BUG #4 (a method declared directly in a class body is not
-// flagged via getMethod()): already confirmed independently across other
-// chapter-8 files in this suite (see
-// hlc/Google/chapter-8/8.4--instantiation/test_8.4--instantiation.cpp and
-// siblings). PropertyAIsPublicByDefault and TestMethodIsRecognizedAsClassMethod
-// below assert the IEEE-mandated behavior and will FAIL until these are
-// fixed.
-//
-// FORMERLY KNOWN COMPILER BUG #1 (class lifetime defaulting): ctest runs
-// of chapter-8/8.12--assignment/test_8.12--assignment.cpp and
-// chapter-8/8.11--this/test_8.11--this.cpp against a newer build artifact
-// showed ClassDefn::getAutomatic() correctly returning true, confirming
-// this particular defaulting bug has been fixed upstream. ClassIsAutomatic
-// ByDefault below is written as a plain passing assertion (no "KNOWN BUG"
-// framing) accordingly.
+// FIXED COMPILER BUGS (previously tracked as KNOWN COMPILER BUG #1 class-lifetime
+// defaulting, #2 property-visibility defaulting, and #4 a method declared
+// directly in a class body not being flagged via getMethod()): all three are
+// fixed. HLC models a class with no explicit lifetime keyword as automatic; an
+// unqualified property gets vpiPublicVis (8.18: "unqualified class properties
+// and methods are public"); and every method declared in a class body has
+// getMethod() set. ClassIsAutomaticByDefault, PropertyAIsPublicByDefault,
+// and TestMethodIsRecognizedAsClassMethod below assert this and pass.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -227,7 +218,7 @@ TEST_F(ClassShallowCopyTest, ClassIsUserDefinedClass) {
   EXPECT_EQ(c->getClassType(), vpiUserDefinedClass);
 }
 
-// See the FORMERLY KNOWN COMPILER BUG #1 note above.
+// See the FIXED COMPILER BUGS note above.
 TEST_F(ClassShallowCopyTest, ClassIsAutomaticByDefault) {
   const hldb::ClassDefn *const c = getTestClsDefn();
   ASSERT_NE(c, nullptr);
@@ -258,7 +249,7 @@ TEST_F(ClassShallowCopyTest, PropertyAIsPublicByDefault) {
   const hldb::Variable *const a = getPropertyA();
   ASSERT_NE(a, nullptr);
   EXPECT_EQ(a->getVisibility(), vpiPublicVis) << "8.14: 'int a' with no visibility qualifier defaults to public "
-                                                 "(see KNOWN COMPILER BUG #2 above)";
+                                                 "(FIXED COMPILER BUG, see header comment above)";
 }
 
 TEST_F(ClassShallowCopyTest, ClassHasOneMethodTestMethod) {
@@ -275,7 +266,7 @@ TEST_F(ClassShallowCopyTest, TestMethodIsRecognizedAsClassMethod) {
   const hldb::Task *const t = getTestMethodTask();
   ASSERT_NE(t, nullptr);
   EXPECT_TRUE(t->getMethod()) << "8.12: 'test_method' is declared directly inside the class body and should be "
-                                 "flagged as a class method (see KNOWN COMPILER BUG #4 above)";
+                                 "flagged as a class method (FIXED COMPILER BUG, see header comment above)";
 }
 
 TEST_F(ClassShallowCopyTest, TestMethodIsPublicByDefault) {
