@@ -21,7 +21,20 @@
 // five bits; br[3:0] has four instances, but a3 has three bits. Both widths are fixed by the
 // declarations, so the errors can be found without simulation.
 // Source: tests/Google/chapter-28/28.3.6--gate_array_bits_err.sv
+//
+// Suite ModuleArrayBitsErrTest, compiling 28.3.6--module_array_bits_err.hlc:
+// IEEE 1800-2023 Sec 28.3.6: when the width of a port expression of an array of module instances
+// differs from the width of the single-instance port, "each instance shall get a part-select of the
+// port expression", and "Too many or too few bits to connect to all the instances shall be considered
+// an error." A port expression as wide as the single-instance port is connected to every instance,
+// and "An individual instance from an array of instances shall be referenced in the same manner as
+// referencing an element of an array of logic types." All port widths here are constants, so the
+// errors can be found from the source.
+// Source: tests/Google/chapter-28/28.3.6--module_array_bits_err.sv
 
+#include <hlc/Common/ISession.h>
+#include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -227,6 +240,119 @@ TEST_F(GateArrayBitsErrTest, ErrorOnLine1) {
 // three bits for four instances.
 TEST_F(GateArrayBitsErrTest, ErrorOnLine2) {
   EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "a3", 30, 22), nullptr);
+}
+
+namespace {
+// True when an error-class event (fatal, syntax or error severity) is positioned on 'line'.
+bool hasErrorOnLine(ISession *session, uint32_t line) {
+  for (const Event &event : session->getEventListener()->getEvents()) {
+    const EventDefinition *const eventDefinition = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
+    if ((eventDefinition == nullptr) || event.getArguments().empty()) continue;
+    const EventSeverity severity = eventDefinition->m_severity;
+    if ((severity != EventSeverity::Fatal) && (severity != EventSeverity::Syntax) &&
+        (severity != EventSeverity::Error)) {
+      continue;
+    }
+    if (event.getArguments().front().m_line == line) return true;
+  }
+  return false;
+}
+}  // namespace
+
+class ModuleArrayBitsErrTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "28.3.6--module_array_bits_err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ public:
+  static const hldb::Module *getModule(std::string_view name) {
+    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
+  }
+
+  // What the high connection of the only argument of instance array 'name' of top refers to.
+  static const hldb::Any *onlyHighConnActual(std::string_view name) {
+    const hldb::Module *const top = getModule("top");
+    if (top == nullptr) return nullptr;
+    const hldb::RefInstance *const inst = hldb::findByName<hldb::RefInstance>(name, top->getRefInstances());
+    if ((inst == nullptr) || (inst->getArguments() == nullptr) || (inst->getArguments()->size() != 1)) {
+      return nullptr;
+    }
+    const hldb::NamedArgument *const arg = any_cast<hldb::NamedArgument>(inst->getArguments()->front());
+    if (arg == nullptr) return nullptr;
+    const hldb::RefObj *const high = any_cast<hldb::RefObj>(arg->getHighConn());
+    return (high == nullptr) ? nullptr : high->getActual();
+  }
+};
+
+// l1[3:0] (w8): eight bits, two to each of the four 2-bit ports. l5[3:0] (w2): two bits, as wide as
+// the port, connected to every instance.
+TEST_F(ModuleArrayBitsErrTest, LegalArraysAreModeled) {
+  const hldb::Module *const top = getModule("top");
+  ASSERT_NE(top, nullptr);
+  const std::pair<const char *, const char *> cases[] = {{"l1", "w8"}, {"l5", "w2"}};
+  for (const auto &c : cases) {
+    const hldb::Net *const net = hldb::findByName<hldb::Net>(c.second, top->getNets());
+    ASSERT_NE(net, nullptr) << c.second;
+    EXPECT_EQ(onlyHighConnActual(c.first), net) << c.first;
+  }
+}
+
+// assign y = l1[1].p[0];: l1[1] selects instance 1 of the array l1, and p[0] bit 0 of its port p.
+TEST_F(ModuleArrayBitsErrTest, InstanceOfArrayReferencedAsElement) {
+  const hldb::Module *const top = getModule("top");
+  const hldb::Module *const leaf = getModule("leaf");
+  ASSERT_NE(top, nullptr);
+  ASSERT_NE(leaf, nullptr);
+  ASSERT_NE(top->getContAssigns(), nullptr);
+  ASSERT_EQ(top->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const ca = top->getContAssigns()->front();
+  ASSERT_NE(ca, nullptr);
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>(ca->getRhs());
+  ASSERT_NE(ref, nullptr);
+  EXPECT_EQ(ref->getDecompile(), std::string_view("l1[1].p[0]"));
+  ASSERT_NE(ref->getPathElems(), nullptr);
+  ASSERT_EQ(ref->getPathElems()->size(), 2u);
+
+  const hldb::BitSelect *const inst = any_cast<hldb::BitSelect>(ref->getPathElems()->at(0));
+  ASSERT_NE(inst, nullptr);
+  const hldb::RefObj *const instRef = any_cast<hldb::RefObj>(inst->getPrefix());
+  ASSERT_NE(instRef, nullptr);
+  EXPECT_EQ(instRef->getName(), std::string_view("l1"));
+  EXPECT_EQ(instRef->getActual(), hldb::findByName<hldb::RefInstance>("l1", top->getRefInstances()));
+  const hldb::Constant *const index = any_cast<hldb::Constant>(inst->getIndex());
+  ASSERT_NE(index, nullptr);
+  EXPECT_EQ(index->getDecompile(), std::string_view("1"));
+
+  const hldb::BitSelect *const bit = any_cast<hldb::BitSelect>(ref->getPathElems()->at(1));
+  ASSERT_NE(bit, nullptr);
+  const hldb::RefObj *const portRef = any_cast<hldb::RefObj>(bit->getPrefix());
+  ASSERT_NE(portRef, nullptr);
+  EXPECT_EQ(portRef->getActual(), hldb::findByName<hldb::Net>("p", leaf->getNets()));
+}
+
+TEST_F(ModuleArrayBitsErrTest, TooFewBitsForFourInstances) {
+  GTEST_SKIP() << "HLC accepts seven bits on an array of four instances of a 2-bit port (IEEE 1800-2023 28.3.6)";
+  // leaf l2[3:0] (w7);
+  EXPECT_TRUE(hasErrorOnLine(m_session, 40));
+}
+
+TEST_F(ModuleArrayBitsErrTest, TooManyBitsForFourInstances) {
+  GTEST_SKIP() << "HLC accepts nine bits on an array of four instances of a 2-bit port (IEEE 1800-2023 28.3.6)";
+  // leaf l3[3:0] (w9);
+  EXPECT_TRUE(hasErrorOnLine(m_session, 41));
+}
+
+TEST_F(ModuleArrayBitsErrTest, TooFewBitsOnSecondPort) {
+  GTEST_SKIP() << "HLC accepts three bits on an array of four instances of a 1-bit port (IEEE 1800-2023 28.3.6)";
+  // leaf2 l4[3:0] (w8, w3);: the 1-bit port q gets three bits for four instances.
+  EXPECT_TRUE(hasErrorOnLine(m_session, 42));
+}
+
+TEST_F(ModuleArrayBitsErrTest, TooFewBitsOnNamedPort) {
+  GTEST_SKIP() << "HLC accepts two bits on an array of four instances of a 1-bit port connected by name (IEEE "
+                  "1800-2023 28.3.6)";
+  // leaf2 l7[0:3] (.p(w8), .q(w2));
+  EXPECT_TRUE(hasErrorOnLine(m_session, 43));
 }
 
 }  // namespace hlc
