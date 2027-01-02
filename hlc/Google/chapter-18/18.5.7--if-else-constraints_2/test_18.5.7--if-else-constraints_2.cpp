@@ -25,6 +25,8 @@
 //                       else b2 == 15;}
 //   endclass
 //
+// and the classes if_mode, if_condition and if_set for the other forms of Sec 18.5.6 (see the last tests).
+//
 // IEEE 1800-2023 Sec 18.5.6: 'else if' is not a separate keyword. The
 // grammar is 'if (expr) constraint_set [else constraint_set]', and the
 // second 'if ... else ...' is simply the constraint_set of the first
@@ -71,18 +73,24 @@
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
 #include <hldb/constant.h>
+#include <hldb/constr_if.h>
 #include <hldb/constr_if_else.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/distribution.h>
+#include <hldb/enum_const.h>
+#include <hldb/implication.h>
 #include <hldb/int_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/uniqueness.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 
 #include <string_view>
+#include <vector>
 
 namespace hlc {
 class IfElseConstraints2Test : public Test {
@@ -137,11 +145,82 @@ class IfElseConstraints2Test : public Test {
   }
 
   // Checks a then/else collection holds exactly '<var> == <lit>'.
-  static void expectSingleVarEqLit(const hldb::AnyCollection *coll, std::string_view var,
-                                   std::string_view lit) {
+  static void expectSingleVarEqLit(const hldb::AnyCollection *coll, std::string_view var, std::string_view lit) {
     ASSERT_NE(coll, nullptr) << "branch '" << var << " == " << lit << "' must be kept";
     ASSERT_EQ(coll->size(), 1u);
     expectVarEqLit(coll->front(), var, lit);
+  }
+
+  static const hldb::ClassDefn *findClass(std::string_view name) {
+    return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>(name, m_unit->getClassDefns());
+  }
+
+  struct Parts final {
+    const hldb::Any *m_condition = nullptr;  // nullptr: not an if constraint
+    bool m_hasElse = false;
+    std::vector<const hldb::Any *> m_then;
+    std::vector<const hldb::Any *> m_else;
+  };
+
+  static std::vector<const hldb::Any *> toVector(const hldb::AnyCollection *items) {
+    if (items == nullptr) return {};
+    return {items->begin(), items->end()};
+  }
+
+  // Condition and parts of an if constraint, with or without else.
+  static Parts split(const hldb::Any *item) {
+    Parts parts;
+    if (const hldb::ConstrIf *const only = any_cast<hldb::ConstrIf>(item)) {
+      parts.m_condition = only->getCondition();
+      parts.m_then = toVector(only->getConstraintExprs());
+    } else if (const hldb::ConstrIfElse *const both = any_cast<hldb::ConstrIfElse>(item)) {
+      parts.m_condition = both->getCondition();
+      parts.m_hasElse = true;
+      parts.m_then = toVector(both->getIfConstraintExprs());
+      parts.m_else = toVector(both->getElseConstraintExprs());
+    }
+    return parts;
+  }
+
+  // The if constraint that is the only item of constraint 'consName' of class 'className'.
+  static Parts ifOf(std::string_view className, std::string_view consName) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    if (cls == nullptr) return {};
+    const hldb::Constraint *const cons = hldb::findByName<hldb::Constraint>(consName, cls->getConstraints());
+    if (cons == nullptr || cons->getConstraintItems() == nullptr || cons->getConstraintItems()->size() != 1) return {};
+    return split(cons->getConstraintItems()->front());
+  }
+
+  // True if 'expr' is a reference to the variable 'name' of class 'className'.
+  static bool isVariable(const hldb::Any *expr, std::string_view className, std::string_view name) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    if (cls == nullptr || ref == nullptr) return false;
+    const hldb::Variable *const var = hldb::findByName<hldb::Variable>(name, cls->getVariables());
+    return var != nullptr && ref->getActual() == var;
+  }
+
+  // The right operand of '<name> <opType> <operand>', where 'name' is a variable of class 'className'; else nullptr.
+  static const hldb::Any *comparedWith(const hldb::Any *expr, int32_t opType, std::string_view className,
+                                       std::string_view name) {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(expr);
+    if (op == nullptr || op->getOpType() != opType || op->getOperands() == nullptr || op->getOperands()->size() != 2)
+      return nullptr;
+    return isVariable(op->getOperands()->at(0), className, name) ? op->getOperands()->at(1) : nullptr;
+  }
+
+  // True if 'expr' is '<name> <opType> <literal>'.
+  static bool isCompare(const hldb::Any *expr, int32_t opType, std::string_view className, std::string_view name,
+                        std::string_view literal) {
+    const hldb::Constant *const value = any_cast<hldb::Constant>(comparedWith(expr, opType, className, name));
+    return value != nullptr && value->getDecompile() == literal;
+  }
+
+  // True if 'expr' is '<name> <opType> <enumerator>'.
+  static bool isEnumCompare(const hldb::Any *expr, int32_t opType, std::string_view className, std::string_view name,
+                            std::string_view enumerator) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(comparedWith(expr, opType, className, name));
+    return ref != nullptr && ref->getName() == enumerator && any_cast<hldb::EnumConst>(ref->getActual()) != nullptr;
   }
 };
 
@@ -224,6 +303,163 @@ TEST_F(IfElseConstraints2Test, ConstraintsShouldBeEnabledByDefaultButAreNot) {
           << className << "::" << cons->getName() << " should be enabled by default (Sec 18.9)";
     }
   }
+}
+
+// IEEE 1800-2023 Sec 18.5.6, the example 'if (mode == little) len < 10; else if (mode == big) len > 100;'.
+TEST_F(IfElseConstraints2Test, EnumModeExample) {
+  const Parts outer = ifOf("if_mode", "c_mode");
+  EXPECT_TRUE(isEnumCompare(outer.m_condition, vpiEqOp, "if_mode", "mode", "little"));
+  ASSERT_EQ(outer.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(outer.m_then[0], vpiLtOp, "if_mode", "len", "10"));
+  ASSERT_EQ(outer.m_else.size(), 1u);
+  const Parts inner = split(outer.m_else[0]);
+  EXPECT_TRUE(isEnumCompare(inner.m_condition, vpiEqOp, "if_mode", "mode", "big"));
+  ASSERT_EQ(inner.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(inner.m_then[0], vpiGtOp, "if_mode", "len", "100"));
+  EXPECT_FALSE(inner.m_hasElse);
+}
+
+// IEEE 1800-2023 Sec 18.5.6, the second example: the else belongs to the "closest previous if that lacks an else".
+TEST_F(IfElseConstraints2Test, DanglingElseExample) {
+  const Parts outer = ifOf("if_mode", "c_dangling");
+  EXPECT_TRUE(isEnumCompare(outer.m_condition, vpiNeqOp, "if_mode", "mode", "big"));
+  EXPECT_FALSE(outer.m_hasElse);
+  ASSERT_EQ(outer.m_then.size(), 1u);
+  const Parts inner = split(outer.m_then[0]);
+  EXPECT_TRUE(isEnumCompare(inner.m_condition, vpiEqOp, "if_mode", "mode", "little"));
+  ASSERT_EQ(inner.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(inner.m_then[0], vpiLtOp, "if_mode", "len", "11"));
+  ASSERT_EQ(inner.m_else.size(), 1u);
+  EXPECT_TRUE(isCompare(inner.m_else[0], vpiGtOp, "if_mode", "len", "101"));
+}
+
+// Braces end the inner if, so the else belongs to the outer one.
+TEST_F(IfElseConstraints2Test, BracesGiveElseToOuterIf) {
+  const Parts outer = ifOf("if_set", "c_braces");
+  EXPECT_TRUE(isCompare(outer.m_condition, vpiEqOp, "if_set", "n", "1"));
+  ASSERT_EQ(outer.m_then.size(), 1u);
+  const Parts inner = split(outer.m_then[0]);
+  EXPECT_TRUE(isCompare(inner.m_condition, vpiEqOp, "if_set", "len", "2"));
+  EXPECT_FALSE(inner.m_hasElse);
+  ASSERT_EQ(inner.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(inner.m_then[0], vpiEqOp, "if_set", "n", "3"));
+  ASSERT_EQ(outer.m_else.size(), 1u);
+  EXPECT_TRUE(isCompare(outer.m_else[0], vpiEqOp, "if_set", "len", "4"));
+}
+
+// IEEE 1800-2023 Sec 18.5.6: "The expression can be any integral or real expression."
+TEST_F(IfElseConstraints2Test, IntegralAndRealConditions) {
+  const Parts integral = ifOf("if_condition", "c_int");
+  EXPECT_TRUE(isVariable(integral.m_condition, "if_condition", "n"));
+  ASSERT_EQ(integral.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(integral.m_then[0], vpiGtOp, "if_condition", "len", "1"));
+  const Parts real = ifOf("if_condition", "c_real");
+  EXPECT_TRUE(isVariable(real.m_condition, "if_condition", "r"));
+  ASSERT_EQ(real.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(real.m_then[0], vpiGtOp, "if_condition", "len", "2"));
+  const Parts compare = ifOf("if_condition", "c_compare");
+  EXPECT_TRUE(isCompare(compare.m_condition, vpiGtOp, "if_condition", "r", "1.5"));
+  ASSERT_EQ(compare.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(compare.m_then[0], vpiGtOp, "if_condition", "len", "3"));
+}
+
+// IEEE 1800-2023 Sec 18.3 allows string operands in a subexpression with an integral result and no random variables.
+TEST_F(IfElseConstraints2Test, StringComparisonAsCondition) {
+  const Parts parts = ifOf("if_condition", "c_string");
+  const hldb::Constant *const text =
+      any_cast<hldb::Constant>(comparedWith(parts.m_condition, vpiEqOp, "if_condition", "s"));
+  ASSERT_NE(text, nullptr) << "s == \"on\"";
+  EXPECT_EQ(text->getConstType(), vpiStringConst);
+  ASSERT_EQ(parts.m_then.size(), 1u);
+  EXPECT_TRUE(isCompare(parts.m_then[0], vpiGtOp, "if_condition", "len", "4"));
+}
+
+// IEEE 1800-2023 Sec 18.5.6: "Constraint sets can be used to group multiple constraints."
+TEST_F(IfElseConstraints2Test, UnnamedConstraintSets) {
+  const Parts sets = ifOf("if_set", "c_sets");
+  EXPECT_TRUE(isCompare(sets.m_condition, vpiEqOp, "if_set", "n", "0"));
+  ASSERT_EQ(sets.m_then.size(), 2u);
+  EXPECT_TRUE(isCompare(sets.m_then[0], vpiGtOp, "if_set", "len", "1"));
+  EXPECT_TRUE(isCompare(sets.m_then[1], vpiLtOp, "if_set", "len", "5"));
+  ASSERT_EQ(sets.m_else.size(), 3u);
+  EXPECT_TRUE(isCompare(sets.m_else[0], vpiGtOp, "if_set", "len", "6"));
+  EXPECT_TRUE(isCompare(sets.m_else[1], vpiLtOp, "if_set", "len", "9"));
+  EXPECT_TRUE(isCompare(sets.m_else[2], vpiGtOp, "if_set", "n", "7"));
+  const Parts empty = ifOf("if_set", "c_empty");
+  EXPECT_TRUE(isCompare(empty.m_condition, vpiEqOp, "if_set", "n", "2"));
+  EXPECT_TRUE(empty.m_then.empty());
+  EXPECT_TRUE(empty.m_else.empty());
+}
+
+// IEEE 1800-2023 Sec 18.5.6: "The constraint_set represents any valid constraint or an unnamed constraint set."
+TEST_F(IfElseConstraints2Test, ImplicationInIf) {
+  const Parts parts = ifOf("if_set", "c_implies");
+  EXPECT_TRUE(isCompare(parts.m_condition, vpiEqOp, "if_set", "n", "3"));
+  ASSERT_EQ(parts.m_then.size(), 1u);
+  // An implication constraint or the logical implication operator, as in 18.5.6--implication_0.
+  const hldb::Any *condition = nullptr;
+  const hldb::Any *implied = nullptr;
+  if (const hldb::Implication *const implication = any_cast<hldb::Implication>(parts.m_then[0])) {
+    condition = implication->getCondition();
+    ASSERT_NE(implication->getConstraintExprs(), nullptr);
+    ASSERT_EQ(implication->getConstraintExprs()->size(), 1u);
+    implied = implication->getConstraintExprs()->front();
+  } else {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(parts.m_then[0]);
+    ASSERT_NE(op, nullptr);
+    EXPECT_EQ(op->getOpType(), vpiImplyOp);
+    ASSERT_NE(op->getOperands(), nullptr);
+    ASSERT_EQ(op->getOperands()->size(), 2u);
+    condition = op->getOperands()->at(0);
+    implied = op->getOperands()->at(1);
+  }
+  EXPECT_TRUE(isCompare(condition, vpiEqOp, "if_set", "len", "5"));
+  EXPECT_TRUE(isCompare(implied, vpiEqOp, "if_set", "n", "6"));
+  ASSERT_EQ(parts.m_else.size(), 1u);
+  EXPECT_TRUE(isCompare(parts.m_else[0], vpiEqOp, "if_set", "len", "7"));
+}
+
+TEST_F(IfElseConstraints2Test, SoftConstraintsInIfAndElse) {
+  const Parts parts = ifOf("if_set", "c_soft");
+  EXPECT_TRUE(isCompare(parts.m_condition, vpiEqOp, "if_set", "n", "4"));
+  ASSERT_EQ(parts.m_then.size(), 1u);
+  ASSERT_TRUE(isCompare(parts.m_then[0], vpiEqOp, "if_set", "len", "8"));
+  EXPECT_TRUE(any_cast<hldb::Operation>(parts.m_then[0])->getSoft());
+  ASSERT_EQ(parts.m_else.size(), 1u);
+  ASSERT_TRUE(isCompare(parts.m_else[0], vpiEqOp, "if_set", "len", "9"));
+  EXPECT_TRUE(any_cast<hldb::Operation>(parts.m_else[0])->getSoft());
+}
+
+TEST_F(IfElseConstraints2Test, DistributionInIfAndInsideInElse) {
+  const Parts parts = ifOf("if_set", "c_dist");
+  EXPECT_TRUE(isCompare(parts.m_condition, vpiEqOp, "if_set", "n", "5"));
+  ASSERT_EQ(parts.m_then.size(), 1u);
+  const hldb::Distribution *const dist = any_cast<hldb::Distribution>(parts.m_then[0]);
+  ASSERT_NE(dist, nullptr);
+  EXPECT_TRUE(isVariable(dist->getExpr(), "if_set", "len"));
+  ASSERT_EQ(parts.m_else.size(), 1u);
+  const hldb::Operation *const inside = any_cast<hldb::Operation>(parts.m_else[0]);
+  ASSERT_NE(inside, nullptr);
+  EXPECT_EQ(inside->getOpType(), vpiInsideOp);
+  ASSERT_NE(inside->getOperands(), nullptr);
+  ASSERT_FALSE(inside->getOperands()->empty());
+  EXPECT_TRUE(isVariable(inside->getOperands()->at(0), "if_set", "len"));
+}
+
+TEST_F(IfElseConstraints2Test, UniquenessConstraintInIfAndElse) {
+  GTEST_SKIP()
+      << "HLC reports the error IllegalPropertyValue for the legal 'if (n == 6) unique { len, n };', in the else "
+         "part too: its model does not accept a Uniqueness there (IEEE 1800-2023 Sec 18.5.6). Fix pending.";
+  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 52).empty()) << "if part";
+  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 53).empty()) << "else part";
+  const Parts first = ifOf("if_set", "c_unique");
+  EXPECT_TRUE(isCompare(first.m_condition, vpiEqOp, "if_set", "n", "6"));
+  ASSERT_EQ(first.m_then.size(), 1u);
+  EXPECT_NE(any_cast<hldb::Uniqueness>(first.m_then[0]), nullptr);
+  const Parts second = ifOf("if_set", "c_unique_else");
+  EXPECT_TRUE(isCompare(second.m_condition, vpiEqOp, "if_set", "n", "7"));
+  ASSERT_EQ(second.m_else.size(), 1u);
+  EXPECT_NE(any_cast<hldb::Uniqueness>(second.m_else[0]), nullptr);
 }
 }  // namespace hlc
 

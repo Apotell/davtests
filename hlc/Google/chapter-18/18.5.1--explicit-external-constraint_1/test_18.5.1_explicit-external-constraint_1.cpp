@@ -26,6 +26,7 @@
 // IEEE 1800-2023 Sec 18.5.1: "If the explicit form of constraint prototype is used, it shall be an
 // error if no corresponding external constraint block is provided." c is reported as an illegal
 // constraint at its prototype; the class keeps c as a prototype (no constraint items).
+// The classes after it have illegal operands and operators in constraints (Sec 18.3, 18.5.5 and 18.5.6).
 // Arguments: 18.5.1--explicit-external-constraint_1.hlc
 
 #include <hlc/Events/EventType.h>
@@ -53,6 +54,15 @@ class ExplicitExternalConstraint1Test : public Test {
   static const hldb::ClassDefn *findClass() {
     return (m_unit != nullptr) ? hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns()) : nullptr;
   }
+
+  // An error on 'line' about an operand or operator of a constraint; the standard does not fix which one it is.
+  bool hasConstraintOperandErrorAt(uint32_t line) {
+    for (const uint32_t type : {EventType::IllegalConstraint, EventType::IllegalXZValue, EventType::IllegalOperandType,
+                                EventType::IllegalExpressionContext, EventType::IllegalChandleUse}) {
+      if (!findEvents(type, line).empty()) return true;
+    }
+    return false;
+  }
 };
 
 TEST_F(ExplicitExternalConstraint1Test, ClassAndPropertyExist) {
@@ -75,6 +85,59 @@ TEST_F(ExplicitExternalConstraint1Test, PrototypeWithoutBlock) {
 
 TEST_F(ExplicitExternalConstraint1Test, MissingExternalBlockReported) {
   EXPECT_NE(findEvent(EventType::IllegalConstraint, "c", 20, 5), nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.3: "Constraints support only 2-state values. The 4-state values (x or z) or 4-state operators
+// (e.g., ===, !== ) are illegal and shall result in an error."
+TEST_F(ExplicitExternalConstraint1Test, FourStateOperatorInConstraint) {
+  GTEST_SKIP() << "HLC accepts the 4-state operators === and !== in a constraint; it should report them per IEEE "
+                  "1800-2023 Sec 18.3. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(27)) << "x === 1";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(28)) << "x !== 0";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(29)) << "condition of an implication";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(30)) << "implied constraint";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(31)) << "if condition";
+}
+
+TEST_F(ExplicitExternalConstraint1Test, FourStateValueInConstraint) {
+  GTEST_SKIP()
+      << "HLC accepts x and z values such as 4'bx01x in a constraint; it should report them per IEEE 1800-2023 "
+         "Sec 18.3. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(32)) << "4'bx01x";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(33)) << "4'b1z01";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(34)) << "'x";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(35)) << "distribution item";
+}
+
+// IEEE 1800-2023 Sec 18.3: "A constraint may be any expression containing operands of integral or real types only."
+TEST_F(ExplicitExternalConstraint1Test, ConstraintOfNonIntegralType) {
+  GTEST_SKIP() << "HLC accepts a string or a chandle as a constraint, 'constraint c { s; }'; it should report the type "
+                  "per IEEE 1800-2023 Sec 18.3. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(43)) << "string";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(44)) << "chandle";
+}
+
+// IEEE 1800-2023 Sec 18.3: a subexpression may have operands that are neither integral nor real only "if the
+// subexpression contains no random variables".
+TEST_F(ExplicitExternalConstraint1Test, StringSubexpressionWithRandomVariable) {
+  GTEST_SKIP() << "HLC accepts 's == string'(b)' with a random b in a constraint; it should report the string operands "
+                  "per IEEE 1800-2023 Sec 18.3. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(45)) << "s == string'(b)";
+}
+
+// IEEE 1800-2023 Sec 18.5.5: "The expression can be any integral or real expression."
+TEST_F(ExplicitExternalConstraint1Test, ImplicationConditionOfStringType) {
+  GTEST_SKIP() << "HLC accepts 's -> b > 0' with a string s as an implication constraint; it should report that the "
+                  "condition is not integral or real per IEEE 1800-2023 Sec 18.5.5. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(46)) << "s -> b > 0";
+}
+
+// IEEE 1800-2023 Sec 18.5.6: "The expression can be any integral or real expression."
+TEST_F(ExplicitExternalConstraint1Test, IfConditionOfNonIntegralType) {
+  GTEST_SKIP() << "HLC accepts a string or a chandle as the condition of an if-else constraint, 'if (s) b > 0;'; it "
+                  "should report the type per IEEE 1800-2023 Sec 18.5.6. Fix pending.";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(54)) << "string";
+  EXPECT_TRUE(hasConstraintOperandErrorAt(55)) << "chandle";
 }
 
 }  // namespace hlc
