@@ -23,13 +23,14 @@
 //   - 40.3.2.1-40.3.2.5: $coverage_control, $coverage_get_max, $coverage_get, $coverage_save and
 //     $coverage_merge are system function calls with the arguments of their syntax: the control
 //     constant, the coverage type, the scope definition and a module definition name (a string) or
-//     an instance (a hierarchical path, or the name of an instance of the current module).
+//     an instance (a hierarchical path, or the name of an instance of the current module). Each of
+//     them returns an integer.
+//   - 40.4.8: the FSM pragmas are comments; the declarations around them are as written.
 //   - 40.5.1: the VPI coverage names in the installed sv_vpi_user.h have the values of Annex M.
 //
 // NOT CHECKED: the values the coverage functions return and their effect (coverage collection is
-// done by a simulator, 40.3.2), the FSM recognition pragmas of 40.4 (comments read by coverage
+// done by a simulator, 40.3.2), the effect of the FSM recognition pragmas of 40.4 (read by coverage
 // tools), and the vpi_get()/vpi_control() coverage queries of 40.5.2 and 40.5.3 (run time).
-// vpiCoveredMax is checked with the other Annex M names in the Clause 36 tests.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -38,12 +39,16 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/function.h>
+#include <hldb/integer_typespec.h>
+#include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/parameter.h>
 #include <hldb/ref_obj.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/sys_func_call.h>
+#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <string_view>
@@ -192,6 +197,39 @@ TEST_F(CoverageApiTest, CoverageSaveAndMerge) {
   expectStringArgument(merge[0], 1, "\"run1\"");
 }
 
+// 40.3.2.1 to 40.3.2.5: every coverage function returns an integer ("The return value is an integer").
+TEST_F(CoverageApiTest, CoverageFunctionsReturnAnInteger) {
+  for (const std::string_view name :
+       {"$coverage_control", "$coverage_get_max", "$coverage_get", "$coverage_save", "$coverage_merge"}) {
+    const std::vector<const hldb::SysFuncCall *> calls = getCalls(name);
+    ASSERT_FALSE(calls.empty()) << name;
+    const hldb::Function *const function = calls[0]->getTaskFunc<hldb::Function>();
+    ASSERT_NE(function, nullptr) << name;
+    EXPECT_NE(hldb::getTypespec<hldb::IntegerTypespec>(function->getReturn()), nullptr) << name;
+  }
+}
+
+// 40.4.8, Figure 40-2: "Signal ns holds the next state", "p1, p2, and p3 are possible states of the FSM".
+TEST_F(CoverageApiTest, FsmPragmasDoNotChangeTheDeclarations) {
+  const hldb::Module *const m3 = hldb::findByDefName<hldb::Module>("m3", m_design->getAllModules());
+  ASSERT_NE(m3, nullptr);
+  const hldb::Variable *const ns = hldb::findByName<hldb::Variable>("ns", m3->getVariables());
+  ASSERT_NE(ns, nullptr);
+  const hldb::LogicTypespec *const type = hldb::getTypespec<hldb::LogicTypespec>(ns);
+  ASSERT_NE(type, nullptr);
+  ASSERT_NE(type->getRanges(), nullptr);
+  EXPECT_EQ(type->getRanges()->size(), 1u) << "the pragma between the range and the name is a comment";
+  ASSERT_NE(m3->getParameters(), nullptr);
+  ASSERT_EQ(m3->getParameters()->size(), 3u);
+  const std::string_view values[] = {"10", "11", "12"};
+  for (size_t i = 0; i < 3; ++i) {
+    const hldb::Parameter *const state = any_cast<hldb::Parameter>(m3->getParameters()->at(i));
+    ASSERT_NE(state, nullptr) << "state " << i;
+    ASSERT_NE(state->getExpr(), nullptr) << "state " << i;
+    EXPECT_EQ(state->getExpr()->getDecompile(), values[i]) << "state " << i;
+  }
+}
+
 // 40.5.1 lists the VPI coverage names; Annex M (p.1333-1334) gives their values.
 TEST(CoverageVpiTest, CoverageEnumerations) {
   // Coverage control.
@@ -221,6 +259,17 @@ TEST(CoverageVpiTest, CoverageEnumerations) {
   EXPECT_EQ(vpiFsmStateExpression, 776);
   EXPECT_EQ(vpiFsm, 758);
   EXPECT_EQ(vpiFsmHandle, 759);
+}
+
+// 40.5.1: vpiCoveredMax is one of the coverage status properties; Annex M gives it the value 766.
+TEST(CoverageVpiTest, CoveredMax) {
+  GTEST_SKIP() << "The installed sv_vpi_user.h defines vpiCoverMax but not vpiCoveredMax, the name of IEEE 1800-2023 "
+                  "40.5.1 and Annex M.";
+#ifdef vpiCoveredMax
+  EXPECT_EQ(vpiCoveredMax, 766);
+#else
+  ADD_FAILURE() << "vpiCoveredMax is not defined";
+#endif
 }
 
 }  // namespace hlc

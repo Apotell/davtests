@@ -14,6 +14,12 @@
  limitations under the License.
 */
 
+/*
+:name: coverage_api
+:description: Predefined coverage constants, coverage system functions and FSM pragmas
+:tags: 40.3.1 40.3.2 40.4
+*/
+
 // 40.3.1: predefined coverage constants, and 40.3.2: the built-in coverage access system
 // functions. No macro is defined in this file: the SV_COV_* macros are predefined.
 
@@ -59,4 +65,17 @@ module top;
     status = $coverage_save(`SV_COV_FSM_STATE, "run1");
     status = $coverage_merge(`SV_COV_ASSERTION, "run1");
   end
+endmodule
+
+// 40.4.8: the FSM of Figure 40-2. The pragmas are comments, so they do not change the declarations.
+module m3;
+  reg [31:0] cs;
+  reg [31:0] /* tool enum MY_FSM */ ns;
+  reg [31:0] clk;
+  reg [31:0] rst;
+  // tool state_vector cs enum MY_FSM
+  parameter // tool enum MY_FSM
+    p1 = 10,
+    p2 = 11,
+    p3 = 12;
 endmodule
