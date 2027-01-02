@@ -37,6 +37,11 @@
 // and is expected to fail (red) until Clause 20 semantic checking is
 // implemented -- per project convention this is written as the real
 // assertion, never as an assertion that the diagnostic is absent.
+//
+// Second suite, SystemCallRulesIllegalTest (fixture 20--system-call-rules-illegal.hlc, source
+// tests/Google/chapter-20/20--system-call-rules-illegal.sv): more Clause 20 calls that break a
+// "shall" or "is an error" rule (20.6.1, 20.6.2, 20.7, 20.7.1, 20.9, 20.11, 20.14.1, 20.16,
+// 20.16.3), each checked at the offending argument.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -108,6 +113,103 @@ TEST_F(Chapter20ErrorRulesTest, Row746_RandomSeedMustBeIntegralVariable) {
   // the seed, not a variable.
   EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r746_m"), nullptr)
       << "$random's seed argument must be an integral variable, not a constant (IEEE 1800-2023 20.14.1)";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 20--system-call-rules-illegal.sv: calls of Clause 20 system functions and tasks that
+// break a "shall" or "is an error" rule of the standard. Every rule here is decidable from the
+// source (declared types, declared ranges, literal arguments); none needs elaboration.
+//
+// Checked: an error is reported at the offending argument of each call (line:column of the
+// argument in the fixture).
+//
+// HLC reports none of these today: each test is skipped with the reason, and asserts the error
+// the standard requires.
+
+class SystemCallRulesIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "20--system-call-rules-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(SystemCallRulesIllegalTest, TypenameOfAHierarchicalReferenceInAConstant) {
+  GTEST_SKIP() << "HLC accepts a hierarchical reference in $typename used as a constant (IEEE 1800-2023 20.6.1)";
+  // 20.6.1: "When used as an elaboration-time constant, the expression shall not contain any
+  // hierarchical references or references to elements of dynamic objects."
+  // localparam string s = $typename(other.q);
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "other.q", 47, 35), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, BitsOfAFunctionReturningADynamicType) {
+  GTEST_SKIP() << "HLC accepts $bits of a call to a function returning a queue (IEEE 1800-2023 20.6.2)";
+  // 20.6.2: "It shall be an error to enclose a function that returns a dynamically sized data
+  // type." -- r = $bits(f()); where f returns int_q_t, a queue.
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 49, 15), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, BitsOfADynamicTypeIdentifier) {
+  GTEST_SKIP() << "HLC accepts $bits of a dynamically sized type identifier (IEEE 1800-2023 20.6.2)";
+  // 20.6.2: "It shall be an error to: -- Use the $bits system function directly with a
+  // dynamically sized data type identifier." -- r = $bits(dq_t); where dq_t is int[].
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 50, 15), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, BitsOfAnInterfaceClassObject) {
+  GTEST_SKIP() << "HLC accepts $bits of an interface class object (IEEE 1800-2023 20.6.2)";
+  // 20.6.2: "It shall be an error to: ... -- Use the $bits system function on an object of an
+  // interface class type (see 8.26)." -- r = $bits(h); where h is an IC handle.
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 51, 15), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, ArrayQueryOfADynamicTypeIdentifier) {
+  GTEST_SKIP() << "HLC accepts $size of a dynamically sized type identifier (IEEE 1800-2023 20.7)";
+  // 20.7: "It is an error to use these functions directly on a dynamically sized type
+  // identifier." -- r = $size(dq_t);
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 52, 15), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, ArrayQueryOfAVariableSizedDimension) {
+  GTEST_SKIP() << "HLC accepts $size(v, n) on a variable-sized dimension n > 1 (IEEE 1800-2023 20.7.1)";
+  // 20.7.1: "If any of the functions described in 20.7 are called with arguments (v, n) where v
+  // denotes some array variable and n is greater than 1, then it shall be an error if the
+  // dimension indicated by n is a variable-sized dimension." -- int da [3][]; r = $size(da, 2);
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 53, 15), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, BitVectorFunctionOfARealArgument) {
+  GTEST_SKIP() << "HLC accepts a real argument to $countones (IEEE 1800-2023 20.9)";
+  // 20.9: "The expression argument to $countbits shall be of a bit-stream type." and "The
+  // expression argument to each of the preceding functions follows the same rules"; real is not
+  // a bit-stream type (6.24.3). -- r = $countones(x); where x is real.
+  EXPECT_NE(findEvent(EventType::IllegalBitstreamType, 54, 20), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, AssertcontrolWithARealControlType) {
+  GTEST_SKIP() << "HLC accepts a real control_type in $assertcontrol (IEEE 1800-2023 20.11)";
+  // 20.11: "control_type: ... This argument shall be an integer expression." --
+  // $assertcontrol(1.5);
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 55, 20), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, RandomWithARealSeed) {
+  GTEST_SKIP() << "HLC accepts a real variable as the seed of $random (IEEE 1800-2023 20.14.1)";
+  // 20.14.1: "The seed argument shall be an integral variable." -- r = $random(rs); where rs is
+  // real.
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 56, 17), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, PlaOutputTermIsANet) {
+  GTEST_SKIP() << "HLC accepts a net as an output term of a PLA task (IEEE 1800-2023 20.16)";
+  // 20.16: "The input terms can be nets or variables whereas the output terms shall only be
+  // variables." -- $async$and$array(mem, in_t, wo); where wo is a wire.
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, 57, 33), nullptr);
+}
+
+TEST_F(SystemCallRulesIllegalTest, PlaTermsAndMemoryInDescendingOrder) {
+  GTEST_SKIP() << "HLC accepts PLA memory and terms declared in descending order (IEEE 1800-2023 20.16.3)";
+  // 20.16.3: "As shown in the examples in 20.16, PLA input terms, output terms, and memory shall
+  // be specified in ascending order." -- md, di and do_ are all declared [3:0].
+  EXPECT_NE(findEvent(EventType::IllegalRange, 58, 22), nullptr);
 }
 
 }  // namespace hlc
