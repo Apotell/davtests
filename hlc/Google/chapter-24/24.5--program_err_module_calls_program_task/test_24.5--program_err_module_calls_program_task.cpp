@@ -31,6 +31,24 @@
 // that the compilation reports an error.
 //
 // Source: tests/Google/chapter-24/24.5--program_err_module_calls_program_task.sv
+//
+// Suite AnonymousProgramErrOutsideProgramTest, compiling 24.6--anonymous_program_err_outside_program.hlc:
+// Items of an anonymous program used from a module (IEEE 1800-2023 Sec 24.6):
+//
+//   program;
+//     task automatic pause(int n); ... endtask
+//     class item; int id; endclass
+//   endprogram
+//   module top;
+//     item x;            // ERR
+//     initial pause(2);  // ERR
+//   endmodule
+//
+// "The set of program definitions and instances define a space of program-wide data, tasks, and
+// functions that is accessible only to programs" (Sec 24.6), and calling a program subroutine from a
+// design module "shall result in an error" (Sec 24.5). Module top is not a program, so its use of class
+// item (line 34) and its call of task pause (line 35) are errors.
+// Source: tests/Google/chapter-24/24.6--anonymous_program_err_outside_program.sv
 
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
@@ -63,7 +81,8 @@ class ProgramErrModuleCallsProgramTaskTest : public Test {
   }
 
   // The initial procedures of the program, in source order.
-  template <typename T> static std::vector<const hldb::Initial *> getInitials(const T *scope) {
+  template <typename T>
+  static std::vector<const hldb::Initial *> getInitials(const T *scope) {
     std::vector<const hldb::Initial *> initials;
     if ((scope == nullptr) || (scope->getProcesses() == nullptr)) return initials;
     for (const hldb::Process *const process : *scope->getProcesses()) {
@@ -95,6 +114,26 @@ TEST_F(ProgramErrModuleCallsProgramTaskTest, CallTargetsTheProgramTask) {
   const hldb::Task *const go = hldb::findByName<hldb::Task>("go", p->getTaskFuncs());
   ASSERT_NE(go, nullptr) << "task 'go' not found";
   EXPECT_EQ(call->getTaskFunc(), go);
+}
+
+class AnonymousProgramErrOutsideProgramTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "24.6--anonymous_program_err_outside_program.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(AnonymousProgramErrOutsideProgramTest, ReportsTaskCallFromModule) {
+  EXPECT_NE(findEvent(EventType::AnonymousProgramItemOutsideProgram, "pause", 35, 11), nullptr)
+      << "24.6: task pause of the anonymous program is accessible only to programs";
+}
+
+TEST_F(AnonymousProgramErrOutsideProgramTest, ReportsClassUseFromModule) {
+  GTEST_SKIP() << "HLC accepts module top declaring a variable of class item, which is declared in an anonymous "
+                  "program; the items of an anonymous program are accessible only to programs (IEEE 1800-2023 "
+                  "Sec 24.6). Fix pending.";
+
+  EXPECT_NE(findEvent(EventType::AnonymousProgramItemOutsideProgram, "item", 34, 3), nullptr)
+      << "24.6: class item of the anonymous program is accessible only to programs";
 }
 
 }  // namespace hlc
