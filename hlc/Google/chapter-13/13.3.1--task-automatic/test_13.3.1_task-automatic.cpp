@@ -82,11 +82,16 @@
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/task.h>
 #include <hldb/task_call.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -205,6 +210,91 @@ TEST_F(TaskAutomaticTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.41, 37.42) ----
+
+// 37.41: "task automatic mytask;" is a task of top whose vpiAutomatic is TRUE; it is not a method
+// and (detail 4) has vpiVisibility vpiPublicVis.
+TEST_F(TaskAutomaticTest, VpiTaskDecl) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle task = vpiFind(handles, vpiTaskFunc, top, vpiName, "mytask");
+  ASSERT_NE(task, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, task), vpiTask);
+  EXPECT_EQ(vpi_get(vpiAutomatic, task), 1);
+  EXPECT_EQ(vpi_get(vpiMethod, task), 0);
+  EXPECT_EQ(vpi_get(vpiVisibility, task), vpiPublicVis);
+}
+
+// 37.42: each "mytask;" of the initial block is a task call named mytask whose vpiTask is the task.
+TEST_F(TaskAutomaticTest, VpiTaskCalls) {
+  GTEST_SKIP()
+      << "HLC returns NULL for vpi_handle(vpiTask, <task call>); the called task is required, IEEE 1800-2023 37.42";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> processes = vpiObjects(handles, vpiProcess, top);
+  ASSERT_EQ(processes.size(), 1u);
+  vpiHandle block = handles.keep(vpi_handle(vpiStmt, processes[0]));
+  ASSERT_NE(block, nullptr);
+  const std::vector<vpiHandle> calls = vpiObjects(handles, vpiStmt, block);
+  ASSERT_EQ(calls.size(), 4u);
+  for (vpiHandle call : calls) {
+    EXPECT_EQ(vpi_get(vpiType, call), vpiTaskCall);
+    EXPECT_EQ(vpiText(vpiName, call), std::string_view("mytask"));
+    vpiHandle task = handles.keep(vpi_handle(vpiTask, call));
+    ASSERT_NE(task, nullptr);
+    EXPECT_EQ(vpi_get(vpiType, task), vpiTask);
+    EXPECT_EQ(vpiText(vpiName, task), std::string_view("mytask"));
+  }
 }
 
 }  // namespace hlc

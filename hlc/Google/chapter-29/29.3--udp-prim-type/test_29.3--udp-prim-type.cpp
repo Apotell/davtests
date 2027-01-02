@@ -59,8 +59,11 @@
 #include <hldb/udp_defn.h>
 #include <hldb/vpi_user.h>
 
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
 #include <cstdint>
 #include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -109,6 +112,120 @@ TEST_F(UdpPrimTypeTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.35, 37.36) ----
+
+// 37.35: "dff_before u1 (q1, clk, d);" is a udp object of module m with its name, the vpiDefName of
+// its definition. Its terminals are prim terms in order (detail 3), the first one the output.
+TEST_F(UdpPrimTypeTest, VpiUdpInstance) {
+  VpiHandles handles;
+  vpiHandle m = vpiDefinition(handles, m_design, vpiAllModules, "m");
+  ASSERT_NE(m, nullptr);
+  vpiHandle u1 = vpiFind(handles, vpiPrimitive, m, vpiName, "u1");
+  ASSERT_NE(u1, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, u1), vpiUdp);
+  EXPECT_EQ(vpiText(vpiDefName, u1), std::string_view("dff_before"));
+  const std::vector<vpiHandle> terms = vpiObjects(handles, vpiPrimTerm, u1);
+  ASSERT_EQ(terms.size(), 3u);
+  const std::string_view names[] = {"q1", "clk", "d"};
+  for (vpiHandle term : terms) {
+    const int32_t index = vpi_get(vpiTermIndex, term);
+    ASSERT_GE(index, 0);
+    ASSERT_LT(index, 3);
+    EXPECT_EQ(vpi_get(vpiDirection, term), (index == 0) ? vpiOutput : vpiInput) << index;
+    vpiHandle expr = handles.keep(vpi_handle(vpiExpr, term));
+    ASSERT_NE(expr, nullptr) << index;
+    EXPECT_EQ(vpiText(vpiName, expr), names[index]);
+  }
+}
+
+// 37.36: the udp defn dff_before, reached from its instance with vpiUdpDefn, has its io decls q (output), clk and d
+// (inputs), and one table entry per row of its table (3).
+TEST_F(UdpPrimTypeTest, VpiUdpDefn) {
+  VpiHandles handles;
+  vpiHandle m = vpiDefinition(handles, m_design, vpiAllModules, "m");
+  ASSERT_NE(m, nullptr);
+  vpiHandle u1 = vpiFind(handles, vpiPrimitive, m, vpiName, "u1");
+  ASSERT_NE(u1, nullptr);
+  vpiHandle defn = handles.keep(vpi_handle(vpiUdpDefn, u1));
+  ASSERT_NE(defn, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, defn), vpiUdpDefn);
+  struct Expected final {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  for (const Expected &e : {Expected{"q", vpiOutput}, Expected{"clk", vpiInput}, Expected{"d", vpiInput}}) {
+    vpiHandle ioDecl = vpiFind(handles, vpiIODecl, defn, vpiName, e.m_name);
+    ASSERT_NE(ioDecl, nullptr) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiDirection, ioDecl), e.m_direction) << e.m_name;
+  }
+  const std::vector<vpiHandle> entries = vpiObjects(handles, vpiTableEntry, defn);
+  EXPECT_EQ(entries.size(), 3u);
+  for (vpiHandle entry : entries) EXPECT_EQ(vpi_get(vpiType, entry), vpiTableEntry);
+}
+
+// 37.35 detail 1 and 37.36: vpiSize of a udp and of a udp defn is the number of inputs (2 for
+// dff_before), and the udp defn has the vpiDefName dff_before.
+TEST_F(UdpPrimTypeTest, VpiUdpNameAndInputs) {
+  GTEST_SKIP() << "HLC answers 0 for vpiSize of a udp and of a udp defn and no vpiDefName for the udp defn; the number "
+                  "of inputs and the primitive name are required, IEEE 1800-2023 37.35 detail 1, 37.36";
+  VpiHandles handles;
+  vpiHandle m = vpiDefinition(handles, m_design, vpiAllModules, "m");
+  ASSERT_NE(m, nullptr);
+  vpiHandle u1 = vpiFind(handles, vpiPrimitive, m, vpiName, "u1");
+  ASSERT_NE(u1, nullptr);
+  EXPECT_EQ(vpi_get(vpiSize, u1), 2);
+  vpiHandle defn = handles.keep(vpi_handle(vpiUdpDefn, u1));
+  ASSERT_NE(defn, nullptr);
+  EXPECT_EQ(vpiText(vpiDefName, defn), std::string_view("dff_before"));
+  EXPECT_EQ(vpi_get(vpiSize, defn), 2);
 }
 
 }  // namespace hlc

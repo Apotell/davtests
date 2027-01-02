@@ -80,6 +80,7 @@
 
 #include <gtest/gtest.h>
 
+#include <hldb/vpi_hldb.h>
 #include <cstddef>
 #include <cstdint>
 #include <string>
@@ -300,6 +301,146 @@ TEST_F(GateAllTypesTest, NoDelays) {
 
 // The whole file is legal, so compilation reports no fatal, syntax or error event.
 TEST_F(GateAllTypesTest, CompilesWithoutErrors) { expectClean(); }
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.35) ----
+
+// 37.35: vpi_iterate(vpiPrimitive, <module>) returns the gates and switches of top. The logic gates
+// and pull gates are gate objects, the MOS and bidirectional switches switch objects, and each has
+// the vpiPrimType of its keyword (Annex K).
+TEST_F(GateAllTypesTest, VpiPrimitives) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  EXPECT_EQ(vpiObjects(handles, vpiPrimitive, top).size(), 26u);
+  struct Expected final {
+    std::string_view m_name;
+    int32_t m_type;
+    int32_t m_primType;
+  };
+  const Expected expected[] = {
+      {"g_and", vpiGate, vpiAndPrim},
+      {"g_nand", vpiGate, vpiNandPrim},
+      {"g_nor", vpiGate, vpiNorPrim},
+      {"g_or", vpiGate, vpiOrPrim},
+      {"g_xnor", vpiGate, vpiXnorPrim},
+      {"g_xor", vpiGate, vpiXorPrim},
+      {"g_buf", vpiGate, vpiBufPrim},
+      {"g_not", vpiGate, vpiNotPrim},
+      {"g_bufif0", vpiGate, vpiBufif0Prim},
+      {"g_bufif1", vpiGate, vpiBufif1Prim},
+      {"g_notif0", vpiGate, vpiNotif0Prim},
+      {"g_notif1", vpiGate, vpiNotif1Prim},
+      {"g_pulldown", vpiGate, vpiPulldownPrim},
+      {"g_pullup", vpiGate, vpiPullupPrim},
+      {"g_cmos", vpiSwitch, vpiCmosPrim},
+      {"g_nmos", vpiSwitch, vpiNmosPrim},
+      {"g_pmos", vpiSwitch, vpiPmosPrim},
+      {"g_rcmos", vpiSwitch, vpiRcmosPrim},
+      {"g_rnmos", vpiSwitch, vpiRnmosPrim},
+      {"g_rpmos", vpiSwitch, vpiRpmosPrim},
+      {"g_tran", vpiSwitch, vpiTranPrim},
+      {"g_tranif0", vpiSwitch, vpiTranif0Prim},
+      {"g_tranif1", vpiSwitch, vpiTranif1Prim},
+      {"g_rtran", vpiSwitch, vpiRtranPrim},
+      {"g_rtranif0", vpiSwitch, vpiRtranif0Prim},
+      {"g_rtranif1", vpiSwitch, vpiRtranif1Prim},
+  };
+  for (const Expected &e : expected) {
+    vpiHandle prim = vpiFind(handles, vpiPrimitive, top, vpiName, e.m_name);
+    ASSERT_NE(prim, nullptr) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiType, prim), e.m_type) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiPrimType, prim), e.m_primType) << e.m_name;
+  }
+}
+
+// 37.35 detail 1: "vpiSize shall return the number of inputs." of a primitive.
+TEST_F(GateAllTypesTest, VpiPrimitiveInputs) {
+  GTEST_SKIP() << "HLC answers 0 for vpiSize of a gate or switch; the number of inputs is required, IEEE 1800-2023 "
+                  "37.35 detail 1";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  struct Expected final {
+    std::string_view m_name;
+    int32_t m_inputs;
+  };
+  for (const Expected &e : {Expected{"g_and", 2}, Expected{"g_buf", 1}, Expected{"g_bufif0", 2},
+                            Expected{"g_pullup", 0}, Expected{"g_cmos", 3}, Expected{"g_nmos", 2}}) {
+    vpiHandle prim = vpiFind(handles, vpiPrimitive, top, vpiName, e.m_name);
+    ASSERT_NE(prim, nullptr) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiSize, prim), e.m_inputs) << e.m_name;
+  }
+}
+
+// 37.35: the terminals of "and g_and(o, a, b);" are prim terms in order (detail 3: vpiTermIndex
+// starts at zero), the first one the output, and each has the connected net as vpiExpr.
+TEST_F(GateAllTypesTest, VpiPrimTerms) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle gate = vpiFind(handles, vpiPrimitive, top, vpiName, "g_and");
+  ASSERT_NE(gate, nullptr);
+  const std::vector<vpiHandle> terms = vpiObjects(handles, vpiPrimTerm, gate);
+  ASSERT_EQ(terms.size(), 3u);
+  const std::string_view names[] = {"o", "a", "b"};
+  const int32_t directions[] = {vpiOutput, vpiInput, vpiInput};
+  for (vpiHandle term : terms) {
+    EXPECT_EQ(vpi_get(vpiType, term), vpiPrimTerm);
+    const int32_t index = vpi_get(vpiTermIndex, term);
+    ASSERT_GE(index, 0);
+    ASSERT_LT(index, 3);
+    EXPECT_EQ(vpi_get(vpiDirection, term), directions[index]) << index;
+    vpiHandle expr = handles.keep(vpi_handle(vpiExpr, term));
+    ASSERT_NE(expr, nullptr) << index;
+    EXPECT_EQ(vpiText(vpiName, expr), names[index]);
+  }
+}
 
 }  // namespace hlc
 

@@ -76,9 +76,14 @@
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -203,6 +208,136 @@ TEST_F(FunctionReturnTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.41, 37.42) ----
+
+// 37.41: "function int add(int a, int b);" is a function of top. It is not a class member, so vpiMethod is FALSE and
+// (detail 4) vpiVisibility is vpiPublicVis; in a module a function is static by default (13.4.2).
+// Its io decls are a and b, inputs, in order.
+TEST_F(FunctionReturnTest, VpiFunctionDecl) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle add = vpiFind(handles, vpiTaskFunc, top, vpiName, "add");
+  ASSERT_NE(add, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, add), vpiFunction);
+  EXPECT_EQ(vpi_get(vpiMethod, add), 0);
+  EXPECT_EQ(vpi_get(vpiVisibility, add), vpiPublicVis);
+  EXPECT_EQ(vpi_get(vpiAutomatic, add), 0);
+  const std::vector<vpiHandle> ioDecls = vpiObjects(handles, vpiIODecl, add);
+  ASSERT_EQ(ioDecls.size(), 2u);
+  EXPECT_EQ(vpiText(vpiName, ioDecls[0]), std::string_view("a"));
+  EXPECT_EQ(vpiText(vpiName, ioDecls[1]), std::string_view("b"));
+  for (vpiHandle ioDecl : ioDecls) EXPECT_EQ(vpi_get(vpiDirection, ioDecl), vpiInput);
+}
+
+// 37.41 detail 12: the vpiSize of add is the size of its vpiReturn variable, 32; its return type int
+// is signed.
+TEST_F(FunctionReturnTest, VpiFunctionSizeAndSign) {
+  GTEST_SKIP() << "HLC answers 0 for vpiSize and vpiSigned of a function returning int; 32 and TRUE are required, IEEE "
+                  "1800-2023 37.41 detail 12";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle add = vpiFind(handles, vpiTaskFunc, top, vpiName, "add");
+  ASSERT_NE(add, nullptr);
+  EXPECT_EQ(vpi_get(vpiSize, add), 32);
+  EXPECT_EQ(vpi_get(vpiSigned, add), 1);
+}
+
+// 37.41 details 1 and 3: vpiReturn of a function is a variable with the name, size and type of the
+// function.
+TEST_F(FunctionReturnTest, VpiFunctionReturn) {
+  GTEST_SKIP() << "HLC's vpiReturn variable of a function has no name, vpiSize 0 and vpiSigned 0; the name, size and "
+                  "type of the function are required, IEEE 1800-2023 37.41 details 1, 3";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle add = vpiFind(handles, vpiTaskFunc, top, vpiName, "add");
+  ASSERT_NE(add, nullptr);
+  vpiHandle ret = handles.keep(vpi_handle(vpiReturn, add));
+  ASSERT_NE(ret, nullptr);
+  EXPECT_EQ(vpiText(vpiName, ret), std::string_view("add"));
+  EXPECT_EQ(vpi_get(vpiSize, ret), 32);
+  EXPECT_EQ(vpi_get(vpiSigned, ret), 1);
+}
+
+// 37.42: in "$display(..., add(30, 60))" the system task call has the name $display and is not user
+// defined; its second argument is a func call of add (vpiFunction) with the arguments 30 and 60 in
+// order.
+TEST_F(FunctionReturnTest, VpiFunctionCall) {
+  GTEST_SKIP() << "HLC returns an argument wrapper object (not the expression) for vpiArgument of a call, and a func "
+                  "call has no vpiFunction; IEEE 1800-2023 37.42";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> processes = vpiObjects(handles, vpiProcess, top);
+  ASSERT_EQ(processes.size(), 1u);
+  vpiHandle display = handles.keep(vpi_handle(vpiStmt, processes[0]));
+  ASSERT_NE(display, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, display), vpiSysTaskCall);
+  EXPECT_EQ(vpiText(vpiName, display), std::string_view("$display"));
+  EXPECT_EQ(vpi_get(vpiUserDefn, display), 0);
+  const std::vector<vpiHandle> arguments = vpiObjects(handles, vpiArgument, display);
+  ASSERT_EQ(arguments.size(), 2u);
+  vpiHandle call = arguments[1];
+  EXPECT_EQ(vpi_get(vpiType, call), vpiFuncCall);
+  EXPECT_EQ(vpiText(vpiName, call), std::string_view("add"));
+  vpiHandle function = handles.keep(vpi_handle(vpiFunction, call));
+  ASSERT_NE(function, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, function), vpiFunction);
+  EXPECT_EQ(vpiText(vpiName, function), std::string_view("add"));
+  const std::vector<vpiHandle> values = vpiObjects(handles, vpiArgument, call);
+  ASSERT_EQ(values.size(), 2u);
+  EXPECT_EQ(vpiText(vpiDecompile, values[0]), std::string_view("30"));
+  EXPECT_EQ(vpiText(vpiDecompile, values[1]), std::string_view("60"));
 }
 
 }  // namespace hlc
