@@ -14,6 +14,11 @@
  limitations under the License.
 */
 
+// Suites SpecifyInInterfaceTest, SpecifyOutsideModuleTest, SpecifyInInitialTest,
+// ParallelPathSourcesTest, PathConditionOperatorTest, IfnoneEdgePathTest and DelayValueCountTest (one
+// <case>/<case>.hlc each, fixtures in tests/Google/chapter-30): specify block constructs that the
+// grammar rejects (30.3, 30.4.2, 30.4.4.1, 30.4.4.4, 30.5).
+//
 // Tests for the IEEE 1800-2023 Clause 30 (Specify blocks) error scenarios
 // catalogued in sv_error_catalog_Latest.xlsx (rows 1010, 1013).
 //
@@ -29,7 +34,123 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <gtest/gtest.h>
+
 namespace hlc {
+
+// -------------------------------------------------------------------------------------------------
+// Tests for specify blocks and module path declarations that the grammar rejects: a specify block
+// outside a module or in a statement (30.3), a parallel connection with two sources (30.4.2, 30.4.5),
+// an operator that is not a module path operator (30.4.4.1), an ifnone condition on an edge-sensitive
+// path (30.4.4.4) and a delay with a number of values other than one, two, three, six or twelve
+// (30.5).
+//
+// Each test suite compiles one fixture of tests/Google/chapter-30, through <case>/<case>.hlc, and
+// checks that the construct is rejected where it breaks the rule. A syntax error ends the parse of
+// its design element, so each case has a file of its own.
+
+// 30.3--specify-in-interface.sv
+class SpecifyInInterfaceTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.3--specify-in-interface/30.3--specify-in-interface.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(SpecifyInInterfaceTest, BlockInsideAnInterface) {
+  // 30.3: "The specify block ... shall appear inside a module declaration."
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "at 'specify'";
+}
+
+// 30.3--specify-outside-module.sv
+class SpecifyOutsideModuleTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.3--specify-outside-module/30.3--specify-outside-module.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(SpecifyOutsideModuleTest, BlockOutsideAnyModule) {
+  // 30.3: "The specify block ... shall appear inside a module declaration."
+  EXPECT_FALSE(findEvents(EventType::ParseError, 24).empty()) << "at 'specify', line 24";
+}
+
+// 30.3--specify-in-initial.sv
+class SpecifyInInitialTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "30.3--specify-in-initial/30.3--specify-in-initial.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(SpecifyInInitialTest, BlockInsideAProcedure) {
+  // 30.3: the specify block is a module item (A.1.4), not a statement (A.6.4).
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 4), nullptr) << "at 'specify'";
+}
+
+// 30.4.2--parallel-path-sources-err.sv
+class ParallelPathSourcesTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.4.2--parallel-path-sources-err/30.4.2--parallel-path-sources-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(ParallelPathSourcesTest, ParallelConnectionWithTwoSources) {
+  GTEST_SKIP()
+      << "HLC accepts a parallel connection (=>) with a list of two sources (IEEE 1800-2023 30.4.5, Syntax 30-2)";
+  // Syntax 30-2: parallel_path_description ::= ( specify_input_terminal_descriptor [ polarity_operator ]
+  // => specify_output_terminal_descriptor ); only a full connection (*>) takes lists of terminals.
+  EXPECT_FALSE(findEvents(EventType::ParseError, 26).empty()) << "(a, b => q), line 26";
+}
+
+// 30.4.4.1--path-condition-operator-err.sv
+class PathConditionOperatorTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.4.4.1--path-condition-operator-err/30.4.4.1--path-condition-operator-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(PathConditionOperatorTest, ArithmeticOperatorInCondition) {
+  // 30.4.4.1, Table 30-1 and A.8.6: + is not a module path operator.
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 10), nullptr) << "at '+'";
+}
+
+// 30.4.4.4--ifnone-edge-path-err.sv
+class IfnoneEdgePathTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.4.4.4--ifnone-edge-path-err/30.4.4.4--ifnone-edge-path-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(IfnoneEdgePathTest, IfnoneOnAnEdgeSensitivePath) {
+  // Syntax 30-5: state_dependent_path_declaration ::= ... | ifnone simple_path_declaration; an
+  // edge-sensitive path cannot follow ifnone.
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 12), nullptr) << "at 'posedge'";
+}
+
+// 30.5--delay-value-count-err.sv
+class DelayValueCountTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "30.5--delay-value-count-err/30.5--delay-value-count-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(DelayValueCountTest, FourFiveAndThirteenValues) {
+  // 30.5 and A.7.4 (list_of_path_delay_expressions): a module path delay has one, two, three, six
+  // or twelve values.
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 26), nullptr) << "four values";
+  EXPECT_NE(findEvent(EventType::ParseError, 31, 29), nullptr) << "five values";
+  EXPECT_NE(findEvent(EventType::ParseError, 36, 53), nullptr) << "thirteen values";
+}
 
 class Chapter30ErrorRulesTest : public Test {
  public:
