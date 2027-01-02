@@ -59,3 +59,9 @@ module top;
   end
   
 endmodule
+
+class derived extends a;
+    function void pre_randomize();
+        super.pre_randomize();
+    endfunction
+endclass

@@ -22,3 +22,9 @@ class a;
         d = 20;
     endfunction
 endclass
+
+class derived extends a;
+    function void pre_randomize();
+        super.pre_randomize();
+    endfunction
+endclass

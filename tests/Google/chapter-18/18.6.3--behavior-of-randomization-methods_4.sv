@@ -23,3 +23,29 @@ class a;
         b = 7;
     endfunction
 endclass
+
+class delayed;
+    rand int x;
+
+    function void pre_randomize();
+        #1 x = 1;
+    endfunction
+    function void post_randomize();
+        wait (x == 1);
+    endfunction
+endclass
+
+class triggered;
+    event e;
+
+    function void pre_randomize();
+        @(e);
+    endfunction
+endclass
+
+class hooks_as_tasks;
+    task pre_randomize();
+    endtask
+    task post_randomize();
+    endtask
+endclass

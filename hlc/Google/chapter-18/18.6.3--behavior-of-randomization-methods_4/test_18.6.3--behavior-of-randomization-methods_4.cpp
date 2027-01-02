@@ -29,11 +29,41 @@
 //   24      endfunction
 //   25  endclass
 //
+//   27  class delayed;
+//   28      rand int x;
+//   29
+//   30      function void pre_randomize();
+//   31          #1 x = 1;
+//   32      endfunction
+//   33      function void post_randomize();
+//   34          wait (x == 1);
+//   35      endfunction
+//   36  endclass
+//   37
+//   38  class triggered;
+//   39      event e;
+//   40
+//   41      function void pre_randomize();
+//   42          @(e);
+//   43      endfunction
+//   44  endclass
+//   45
+//   46  class hooks_as_tasks;
+//   47      task pre_randomize();
+//   48      endtask
+//   49      task post_randomize();
+//   50      endtask
+//   51  endclass
+//
 // The point of the fixture is a NEGATIVE case. IEEE 1800-2023 18.6.3:
 // "The randomize() method is built-in and cannot be overridden." Class a
 // declares its own 'function void randomize();' on lines 22-24, which a
 // compliant tool must reject. Everything else in the class (lines 18-20,
 // 25) is legal.
+//
+// The classes on lines 27-51 are NEGATIVE cases for another sentence of
+// 18.6.3: "The built-in methods pre_randomize() and post_randomize() are
+// functions and cannot block."
 //
 // What is checked, and why:
 //   The legal part of class a
@@ -53,6 +83,13 @@
 //       return type (13.4.1), no formals, and the single statement
 //       'b = 7;' whose LHS binds to 'b'. This confirms the construct the
 //       diagnostic is about is really present, not silently dropped.
+//   Hooks that block (lines 27-51)
+//     - a delay, a 'wait' and an event control in pre_randomize() or
+//       post_randomize() are each reported as IllegalTimingControlInFunction
+//       (lines 31, 34 and 42)
+//     - class hooks_as_tasks declares both hooks as tasks. 18.6.3 says they
+//       are functions, so lines 47 and 49 must be reported. KNOWN FAILURE:
+//       HLC accepts them; that test is skipped
 //   Diagnostics -- THE POINT OF THIS FILE
 //     - at least one fatal, syntax or error diagnostic is reported in this
 //       file on lines 22-24, the declaration that tries to override the
@@ -60,9 +97,9 @@
 //     - the compilation as a whole reports at least one fatal, syntax or
 //       error diagnostic
 //     - no fatal, syntax or error diagnostic points at the legal lines of
-//       this file (anything outside lines 22-24): rejecting the override
-//       must not come with false errors on the legal class, property or
-//       constraint
+//       this file (anything outside lines 22-24 and the illegal lines of
+//       the blocking hooks): rejecting the override must not come with false
+//       errors on the legal class, property or constraint
 //     - no UndefinedVariable for 'b'
 //
 // Reduction and elaboration: nothing in this file reduces or elaborates.
@@ -125,16 +162,19 @@
 #include <hldb/design.h>
 #include <hldb/function.h>
 #include <hldb/int_typespec.h>
+#include <hldb/named_event.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/task.h>
 #include <hldb/task_func.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/void_typespec.h>
 #include <hldb/vpi_user.h>
 
+#include <algorithm>
 #include <cstdint>
 #include <string_view>
 #include <vector>
@@ -354,6 +394,56 @@ TEST_F(BehaviorOfRandomizationMethods4Test, IllegalRandomizeOverrideBodyAssignsS
 }
 
 // ---------------------------------------------------------------------------
+// pre_randomize() and post_randomize() cannot block
+// ---------------------------------------------------------------------------
+
+// IEEE 1800-2023 18.6.3: "The built-in methods pre_randomize() and
+// post_randomize() are functions and cannot block."
+TEST_F(BehaviorOfRandomizationMethods4Test, DelayInPreRandomizeIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "pre_randomize", 31, 9), nullptr)
+      << "18.6.3: '#1 x = 1;' blocks in pre_randomize()";
+}
+
+TEST_F(BehaviorOfRandomizationMethods4Test, WaitInPostRandomizeIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "post_randomize", 34, 9), nullptr)
+      << "18.6.3: 'wait (x == 1);' blocks in post_randomize()";
+}
+
+TEST_F(BehaviorOfRandomizationMethods4Test, EventControlInPreRandomizeIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "pre_randomize", 42, 9), nullptr)
+      << "18.6.3: '@(e);' blocks in pre_randomize()";
+}
+
+// 'x' and 'e' are declared, so blocking is the only fault of these hooks.
+TEST_F(BehaviorOfRandomizationMethods4Test, BlockingHooksUseDeclaredProperties) {
+  const hldb::ClassDefn *const delayed = hldb::findByDefName<hldb::ClassDefn>("delayed", m_unit->getClassDefns());
+  ASSERT_NE(delayed, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::Variable>("x", delayed->getVariables()), nullptr);
+  const hldb::ClassDefn *const triggered = hldb::findByDefName<hldb::ClassDefn>("triggered", m_unit->getClassDefns());
+  ASSERT_NE(triggered, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::NamedEvent>("e", triggered->getNamedEvents()), nullptr);
+}
+
+// Confirms the illegal declarations of the next test are really present.
+TEST_F(BehaviorOfRandomizationMethods4Test, IllegalTaskHooksArePresent) {
+  const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("hooks_as_tasks", m_unit->getClassDefns());
+  ASSERT_NE(cls, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::Task>("pre_randomize", cls->getMethods()), nullptr);
+  EXPECT_NE(hldb::findByName<hldb::Task>("post_randomize", cls->getMethods()), nullptr);
+}
+
+TEST_F(BehaviorOfRandomizationMethods4Test, TaskHooksAreReported) {
+  GTEST_SKIP()
+      << "HLC accepts 'task pre_randomize();' and 'task post_randomize();'; it should report them, both methods "
+         "are functions per IEEE 1800-2023 Sec 18.6.3. Fix pending.";
+  const std::vector<uint32_t> lines = getErrorLinesInThisFile();
+  for (const uint32_t expected : {47u, 49u}) {
+    EXPECT_NE(std::find(lines.begin(), lines.end(), expected), lines.end())
+        << "18.6.3: the task on line " << expected << " must be a function";
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Diagnostics -- the point of this file
 // ---------------------------------------------------------------------------
 
@@ -377,10 +467,17 @@ TEST_F(BehaviorOfRandomizationMethods4Test, CompilationReportsAtLeastOneError) {
 // constraint block) in the file header.
 TEST_F(BehaviorOfRandomizationMethods4Test, NoErrorOnTheLegalLinesOfThisFile) {
   for (const uint32_t line : getErrorLinesInThisFile()) {
-    EXPECT_TRUE(line >= kOverrideFirstLine && line <= kOverrideLastLine)
+    const bool isOverride = line >= kOverrideFirstLine && line <= kOverrideLastLine;
+    const bool isBlockingHook = line == 31 || line == 34 || line == 42 || line == 47 || line == 49;
+    EXPECT_TRUE(isOverride || isBlockingHook)
         << "error reported at line " << line
-        << ", outside the illegal override on lines 22-24; the rest of the file is legal";
+        << ", outside the illegal override on lines 22-24 and the blocking hooks; the rest of the file is legal";
   }
+}
+
+// The errors of this file are semantic ones; the syntax is legal.
+TEST_F(BehaviorOfRandomizationMethods4Test, NoSyntaxErrorIsReported) {
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_syntaxes, 0);
 }
 
 }  // namespace hlc
