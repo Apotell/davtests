@@ -78,6 +78,8 @@
 //   - Class "env" is derived from a base class named "uvm_env" (Sec
 //     8.13) -- checked via ClassDefn::getExtends().
 //   - Module "top" exists.
+//   - Sec 18.11: the arguments of obj.randomize(v, w) in run_phase are the
+//     properties v and w of class a.
 //
 // Not checked:
 //   - The declaration-time initializer value (0) of x/y/v/w -- Variable
@@ -98,24 +100,73 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/class_defn.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/distribution.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
+#include <hldb/task.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
 class InLineRandomVariableControl0Test : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "18.11--in-line-random-variable-control_0.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static bool isReference(const hldb::Any *expr, const hldb::Any *actual) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && actual != nullptr && ref->getActual() == actual;
+  }
+
+  // The variable 'name' of class 'a'.
+  static const hldb::Variable *findProperty(std::string_view name) {
+    const hldb::ClassDefn *const a =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+    return (a == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, a->getVariables());
+  }
+
+  static const hldb::ClassDefn *findEnv() {
+    return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("env", m_unit->getClassDefns());
+  }
+
+  // The variable 'obj' of class 'env'.
+  static const hldb::Variable *findObj() {
+    const hldb::ClassDefn *const env = findEnv();
+    return (env == nullptr) ? nullptr : hldb::findByName<hldb::Variable>("obj", env->getVariables());
+  }
+
+  // The call 'obj.randomize(...)' in the begin-end block of env::run_phase.
+  static const hldb::FuncCall *findRandomizeCall() {
+    const hldb::ClassDefn *const env = findEnv();
+    const hldb::Task *const runPhase =
+        (env == nullptr) ? nullptr : hldb::findByName<hldb::Task>("run_phase", env->getMethods());
+    const hldb::Begin *const body = (runPhase == nullptr) ? nullptr : runPhase->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr) return nullptr;
+    for (const hldb::Any *const item : *body->getStmts()) {
+      const hldb::Begin *const block = any_cast<hldb::Begin>(item);
+      if (block == nullptr || block->getStmts() == nullptr) continue;
+      for (const hldb::Any *const statement : *block->getStmts()) {
+        const hldb::Assignment *const assign = any_cast<hldb::Assignment>(statement);
+        const hldb::FuncCall *const call = any_cast<hldb::FuncCall>((assign != nullptr) ? assign->getRhs() : statement);
+        if (call != nullptr && call->getName() == "randomize") return call;
+      }
+    }
+    return nullptr;
+  }
 };
 
 TEST_F(InLineRandomVariableControl0Test, RandPropertiesXYAndPlainPropertiesVWExist) {
@@ -191,6 +242,19 @@ TEST_F(InLineRandomVariableControl0Test, ClassEnvExtendsUvmEnv) {
 TEST_F(InLineRandomVariableControl0Test, ModuleTopExists) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.11: the arguments of randomize() are the complete set of random variables of the object for the
+// call, also if they are not declared rand: 'obj.randomize(v, w)'.
+TEST_F(InLineRandomVariableControl0Test, RandomizeCallNamesVAndW) {
+  const hldb::FuncCall *const call = findRandomizeCall();
+  ASSERT_NE(call, nullptr);
+  EXPECT_TRUE(isReference(call->getPrefix(), findObj()));
+  ASSERT_NE(call->getArguments(), nullptr);
+  ASSERT_EQ(call->getArguments()->size(), 2u);
+  EXPECT_TRUE(isReference(call->getArguments()->at(0)->getHighConn(), findProperty("v")));
+  EXPECT_TRUE(isReference(call->getArguments()->at(1)->getHighConn(), findProperty("w")));
+  EXPECT_EQ(call->getWith(), nullptr);
 }
 
 }  // namespace hlc

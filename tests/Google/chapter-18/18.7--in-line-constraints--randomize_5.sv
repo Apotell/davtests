@@ -77,3 +77,22 @@ function int rm_plain_state(rm_object o); return o.plain.rand_mode(); endfunctio
 // ILLEGAL: the function that returns the state needs a single variable
 function int rm_object_state(rm_object o); return o.rand_mode(); endfunction
 function int rm_array_state(rm_object o); return o.arr.rand_mode(); endfunction
+
+// 18.9, ILLEGAL: constraint_mode() of a constraint that does not exist; x is a variable
+function void cm_missing(rw_object o); o.nowhere.constraint_mode(0); endfunction
+function int cm_missing_state(rw_object o); return o.nowhere.constraint_mode(); endfunction
+function void cm_variable(rw_object o); o.x.constraint_mode(0); endfunction
+
+// 18.11, ILLEGAL: the arguments of randomize() are names of properties of the object
+function int iv_expression(rm_object o); return o.randomize(x + 1); endfunction
+function int iv_literal(rm_object o); return o.randomize(3); endfunction
+function int iv_element(rm_object o); return o.randomize(arr[0]); endfunction
+function int iv_missing(rm_object o); return o.randomize(nowhere); endfunction
+function int iv_local(rm_object o, int loc); return o.randomize(loc); endfunction
+function int iv_dotted(rm_object o); return o.randomize(other.x); endfunction
+
+// 18.12: a scope randomize without arguments, which checks its constraints
+function int sr_check(int n); return std::randomize() with { n < 10; }; endfunction
+// ILLEGAL: the arguments are variables
+function int sr_expression(int n); return std::randomize(n + 1); endfunction
+function int sr_literal(); return std::randomize(5); endfunction

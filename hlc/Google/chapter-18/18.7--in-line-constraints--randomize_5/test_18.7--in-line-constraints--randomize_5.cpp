@@ -107,8 +107,9 @@
 // After function F the file has names qualified by this, super and local::, and
 // illegal code: names that cannot be resolved, and a scope randomize with an
 // identifier list or with null (18.7, footnote 43), and the errors of
-// rand_mode() (18.8), which needs the built-in methods. So the two diagnostics
-// tests check errors only up to the end of F.
+// rand_mode() (18.8), constraint_mode() (18.9) and the arguments of randomize()
+// (18.11, 18.12), which need the built-in methods. So the two diagnostics tests
+// check errors only up to the end of F.
 //
 // What is NOT checked, and why:
 //   - HLDB has no accessor for the identifier list of a restricted inline
@@ -156,6 +157,7 @@
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
 #include <hldb/operation.h>
+#include <hldb/package.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
@@ -714,11 +716,75 @@ TEST_F(InLineConstraintsRandomize5Test, RandModeOfElementAndStructMember) {
 // 18.8: a call without a variable is "only allowed when called as a void function", and the function that returns the
 // state "only accepts singular variables; thus, if the specified variable is an unpacked array, a single element shall
 // be selected via its index."
-TEST_F(InLineConstraintsRandomize5Test, RandModeStateOfObjectOrArray) {
-  GTEST_SKIP() << "HLC accepts 'return o.rand_mode();' and 'return o.arr.rand_mode();'; the state is that of a single "
-                  "variable per IEEE 1800-2023 Sec 18.8. Fix pending.";
-  EXPECT_TRUE(hasErrorAt(78)) << "object";
-  EXPECT_TRUE(hasErrorAt(79)) << "array";
+TEST_F(InLineConstraintsRandomize5Test, RandModeStateOfObject) {
+  GTEST_SKIP()
+      << "HLC accepts 'return o.rand_mode();'; a call without a variable is only allowed as a void function per "
+         "IEEE 1800-2023 Sec 18.8. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(78));
+}
+
+TEST_F(InLineConstraintsRandomize5Test, RandModeStateOfArray) {
+  GTEST_SKIP()
+      << "HLC accepts 'return o.arr.rand_mode();' where arr is an unpacked array; the state is that of a single "
+         "element per IEEE 1800-2023 Sec 18.8. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(79));
+}
+
+// 18.9: "A compiler error shall be issued if the specified constraint block does not exist within the class hierarchy."
+TEST_F(InLineConstraintsRandomize5Test, ConstraintModeOfMissingConstraint) {
+  EXPECT_TRUE(hasUnresolvedNameErrorAt(82));
+  EXPECT_TRUE(hasUnresolvedNameErrorAt(83));
+}
+
+TEST_F(InLineConstraintsRandomize5Test, ConstraintModeOfVariable) {
+  GTEST_SKIP() << "HLC accepts 'o.x.constraint_mode(0)' where x is a variable; it should report that there is no "
+                  "constraint x per IEEE 1800-2023 Sec 18.9. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(84));
+}
+
+// 18.11: "Arguments are limited to the names of properties of the calling object; expressions are not allowed."
+TEST_F(InLineConstraintsRandomize5Test, RandomizeArgumentIsExpression) {
+  EXPECT_TRUE(hasErrorAt(87)) << "x + 1";
+  EXPECT_TRUE(hasErrorAt(88)) << "3";
+  EXPECT_TRUE(hasErrorAt(89)) << "arr[0]";
+  EXPECT_TRUE(hasUnresolvedNameErrorAt(90)) << "nowhere";
+}
+
+TEST_F(InLineConstraintsRandomize5Test, RandomizeArgumentIsNotAProperty) {
+  GTEST_SKIP()
+      << "HLC gives only a warning for 'o.randomize(loc)' with an argument of the calling function; loc is not "
+         "a property of o per IEEE 1800-2023 Sec 18.11. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(91));
+}
+
+TEST_F(InLineConstraintsRandomize5Test, RandomizeArgumentIsDottedName) {
+  GTEST_SKIP()
+      << "HLC accepts 'o.randomize(other.x)'; the arguments are names of properties of o per IEEE 1800-2023 Sec "
+         "18.11. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(92));
+}
+
+// 18.12: a scope randomize without arguments changes no variable; it checks its constraints.
+TEST_F(InLineConstraintsRandomize5Test, ScopeRandomizeWithoutArguments) {
+  const hldb::Function *const function = findFunction("", "sr_check");
+  const hldb::FuncCall *const call = returnedCall(function);
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "randomize");
+  const hldb::RefObj *const scope = any_cast<hldb::RefObj>(call->getNameQualifier());
+  ASSERT_NE(scope, nullptr) << "std::";
+  EXPECT_EQ(scope->getName(), "std");
+  EXPECT_NE(scope->getActual<hldb::Package>(), nullptr);
+  EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty());
+  EXPECT_TRUE(isReference(comparedWith(function, 0), findFormal(function, "n")));
+}
+
+// 18.12, Syntax 18-11: the arguments are a variable_identifier_list.
+TEST_F(InLineConstraintsRandomize5Test, ScopeRandomizeArgumentIsExpression) {
+  GTEST_SKIP()
+      << "HLC accepts 'std::randomize(n + 1)' and 'std::randomize(5)'; the arguments are names of variables per "
+         "IEEE 1800-2023 Sec 18.12, Syntax 18-11. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(97)) << "n + 1";
+  EXPECT_TRUE(hasErrorAt(98)) << "5";
 }
 
 }  // namespace hlc
