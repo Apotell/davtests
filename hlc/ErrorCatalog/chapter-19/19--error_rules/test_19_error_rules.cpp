@@ -1149,6 +1149,39 @@ TEST_F(Chapter19ErrorRulesTest, NegativeTypeWeightIsRejected) {
   EXPECT_TRUE(hasOptionErrorAt(652)) << "a weight cannot be negative (IEEE 1800-2023 19.7.1, Table 19-3)";
 }
 
+// --- 19.8.1: formals of an overridden sample method --------------------------
+
+// "Formal sample arguments shall not designate an output direction."
+TEST_F(Chapter19ErrorRulesTest, OutputSampleFormalIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'with function sample(output int sampled_out)' is accepted "
+                  "(IEEE 1800-2023 19.8.1)";
+  EXPECT_TRUE(hasErrorAt(659, {EventType::IllegalQualifier}))
+      << "a sample formal cannot be an output (IEEE 1800-2023 19.8.1)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, InoutSampleFormalIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'with function sample(inout int sampled_inout)' is accepted "
+                  "(IEEE 1800-2023 19.8.1)";
+  EXPECT_TRUE(hasErrorAt(662, {EventType::IllegalQualifier}))
+      << "a sample formal cannot be an inout (IEEE 1800-2023 19.8.1)";
+}
+
+// "Hence, it shall be an error for the same argument name to be specified in both
+// argument lists."
+TEST_F(Chapter19ErrorRulesTest, SampleFormalRepeatingCovergroupFormalIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'covergroup cg_same_name(int twice) with function sample(int twice, "
+                  "bit b)' is accepted (IEEE 1800-2023 19.8.1)";
+  EXPECT_TRUE(hasDuplicateLabelErrorAt(665)) << "covergroup and sample formals share one scope (IEEE 1800-2023 19.8.1)";
+}
+
+// "It shall be an error to use a sample formal argument in any context other than
+// a coverpoint or conditional guard expression." Row728 covers an option.
+TEST_F(Chapter19ErrorRulesTest, SampleFormalInBinValueIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins sampled_bound = {[0:sampled]};' uses the sample formal in a bin, "
+                  "but it is accepted (IEEE 1800-2023 19.8.1)";
+  EXPECT_TRUE(hasReferenceErrorAt(674)) << "a sample formal cannot define a bin (IEEE 1800-2023 19.8.1)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

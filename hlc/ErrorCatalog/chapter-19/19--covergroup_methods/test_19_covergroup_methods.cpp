@@ -34,6 +34,8 @@
 //   - the receiver is the covergroup instance variable
 //   - calling one on a non-covergroup receiver does not bind
 //   - the coverpoint/cross receiver form is a KNOWN GAP (skipped, see that test)
+//   - module receivers: the optional arguments, calls through a type, and the calls
+//     that Table 19-5 does not allow (IEEE 1800-2023 19.8)
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -47,6 +49,7 @@
 #include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/task_call.h>
@@ -54,6 +57,7 @@
 #include <hldb/tf_call.h>
 #include <hldb/variable.h>
 
+#include <cstdint>
 #include <string_view>
 
 namespace hlc {
@@ -89,6 +93,15 @@ class CovergroupMethodsTest : public Test {
       }
     }
     return nullptr;
+  }
+
+  // The standard requires an error, not a particular one.
+  bool hasMethodErrorAt(uint32_t line) {
+    for (const uint32_t type : {EventType::NoMethodForType, EventType::UndefinedMember, EventType::IllegalMemberAccess,
+                                EventType::IllegalScopeResolutionPrefix, EventType::UndefinedUserFunction}) {
+      if (findEvent(type, line) != nullptr) return true;
+    }
+    return false;
   }
 
   // The class the resolved method is declared in. Sentinels are returned rather than
@@ -197,6 +210,113 @@ TEST_F(CovergroupMethodsTest, CompilerReportsNoErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
+}
+
+// ---------------------------------------------------------------------------
+// Module receivers: other receivers of the methods, and their arguments
+// ---------------------------------------------------------------------------
+
+// The call of the method on the line.
+static const hldb::FuncCall *findCallAt(const hldb::Database &database, std::string_view method, uint32_t line) {
+  for (const hldb::Any *const any : database.getObjects()) {
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(any);
+    if ((call != nullptr) && (call->getName() == method) && (call->getStartLine() == line)) return call;
+  }
+  return nullptr;
+}
+
+// The call shall refer to the built-in method of that name of the covergroup.
+static void expectBuiltinMethod(const hldb::FuncCall *call, std::string_view method) {
+  ASSERT_NE(call, nullptr) << method;
+  ASSERT_NE(call->getTaskFunc(), nullptr) << method;
+  EXPECT_EQ(call->getTaskFunc()->getName(), method);
+  const hldb::ClassDefn *const owner = any_cast<hldb::ClassDefn>(call->getTaskFunc()->getParent());
+  ASSERT_NE(owner, nullptr) << method;
+  EXPECT_EQ(owner->getName(), std::string_view("CoverGroup"));
+}
+
+// "The get_coverage() and get_inst_coverage() methods both accept an optional set of arguments, a pair
+// of int values passed by reference."
+TEST_F(CovergroupMethodsTest, CoverageQueriesAcceptTwoArguments) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("receivers", m_design->getAllModules());
+  ASSERT_NE(mod, nullptr);
+  const hldb::FuncCall *const type = findCallAt(m_session->getDatabase(), "get_coverage", 52);
+  const hldb::FuncCall *const instance = findCallAt(m_session->getDatabase(), "get_inst_coverage", 53);
+  expectBuiltinMethod(type, "get_coverage");
+  expectBuiltinMethod(instance, "get_inst_coverage");
+  for (const hldb::FuncCall *const call : {type, instance}) {
+    ASSERT_NE(call, nullptr);
+    ASSERT_NE(call->getArguments(), nullptr);
+    ASSERT_EQ(call->getArguments()->size(), 2u);
+    const hldb::RefObj *const covered = call->getArguments()->at(0)->getHighConn<hldb::RefObj>();
+    const hldb::RefObj *const total = call->getArguments()->at(1)->getHighConn<hldb::RefObj>();
+    ASSERT_NE(covered, nullptr);
+    ASSERT_NE(total, nullptr);
+    ASSERT_NE(covered->getActual(), nullptr);
+    ASSERT_NE(total->getActual(), nullptr);
+    EXPECT_EQ(covered->getActual(), hldb::findByName<hldb::Variable>("covered", mod->getVariables()));
+    EXPECT_EQ(total->getActual(), hldb::findByName<hldb::Variable>("total", mod->getVariables()));
+  }
+}
+
+// get_coverage() "is a static method that is available on both types (via the :: operator) and instances
+// (using the . operator)." 'r = cg2::get_coverage();'
+TEST_F(CovergroupMethodsTest, GetCoverageBindsThroughCovergroupType) {
+  const hldb::FuncCall *const call = findCallAt(m_session->getDatabase(), "get_coverage", 54);
+  expectBuiltinMethod(call, "get_coverage");
+  const hldb::RefTypespec *const type = call->getNameQualifier<hldb::RefTypespec>();
+  ASSERT_NE(type, nullptr);
+  EXPECT_EQ(type->getName(), std::string_view("cg2"));
+}
+
+// Table 19-5, column coverpoint.
+TEST_F(CovergroupMethodsTest, MethodsBindOnCoverpoint) {
+  GTEST_SKIP() << "known gap: the methods that Table 19-5 allows on a coverpoint do not resolve, as in "
+                  "'inst2.cp_a.get_inst_coverage()' and 'inst2.cp_a.start()' (IEEE 1800-2023 19.8)";
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "get_inst_coverage", 55), "get_inst_coverage");
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "start", 56), "start");
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "stop", 57), "stop");
+}
+
+// Table 19-5, column cross.
+TEST_F(CovergroupMethodsTest, MethodsBindOnCross) {
+  GTEST_SKIP() << "known gap: the methods that Table 19-5 allows on a cross do not resolve, as in "
+                  "'inst2.x_ab.get_inst_coverage()': the cross name x_ab does not resolve (IEEE 1800-2023 19.8)";
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "get_inst_coverage", 58), "get_inst_coverage");
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "start", 59), "start");
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "stop", 60), "stop");
+}
+
+// 'r = cg2::cp_a::get_coverage();' -- the LRM example calls cg::x::get_coverage(covered,total).
+TEST_F(CovergroupMethodsTest, GetCoverageBindsThroughCoverpointType) {
+  GTEST_SKIP() << "known gap: get_coverage() called through a coverpoint type, as in 'cg2::cp_a::get_coverage()', does "
+                  "not resolve (IEEE 1800-2023 19.8)";
+  expectBuiltinMethod(findCallAt(m_session->getDatabase(), "get_coverage", 61), "get_coverage");
+}
+
+// "the get_inst_coverage() method returns the coverage of the specific instance on which it is invoked;
+// thus, it can only be invoked via the . operator."
+TEST_F(CovergroupMethodsTest, GetInstCoverageThroughCovergroupTypeIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'cg2::get_inst_coverage()' is accepted without an instance "
+                  "(IEEE 1800-2023 19.8)";
+  EXPECT_TRUE(hasMethodErrorAt(62)) << "get_inst_coverage() needs an instance (IEEE 1800-2023 19.8)";
+}
+
+// Table 19-5: sample() can be called on a covergroup only.
+TEST_F(CovergroupMethodsTest, SampleOnCoverpointOrCrossIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'inst2.cp_a.sample()' and 'inst2.x_ab.sample()' get only the messages "
+                  "that the legal calls on a coverpoint or a cross also get (IEEE 1800-2023 19.8, Table 19-5)";
+  EXPECT_TRUE(hasMethodErrorAt(63)) << "a coverpoint has no sample() (IEEE 1800-2023 Table 19-5)";
+  EXPECT_TRUE(hasMethodErrorAt(64)) << "a cross has no sample() (IEEE 1800-2023 Table 19-5)";
+}
+
+// Table 19-5: set_inst_name() can be called on a covergroup only.
+TEST_F(CovergroupMethodsTest, SetInstNameOnCoverpointOrCrossIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'inst2.cp_a.set_inst_name(\"point\")' and the same call on a cross get "
+                  "only the messages that the legal calls on a coverpoint or a cross also get "
+                  "(IEEE 1800-2023 19.8, Table 19-5)";
+  EXPECT_TRUE(hasMethodErrorAt(65)) << "a coverpoint has no set_inst_name() (IEEE 1800-2023 Table 19-5)";
+  EXPECT_TRUE(hasMethodErrorAt(66)) << "a cross has no set_inst_name() (IEEE 1800-2023 Table 19-5)";
 }
 
 }  // namespace hlc

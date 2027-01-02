@@ -2170,6 +2170,59 @@ TEST_F(CovergroupDeclTest, TypeOptionUsesConstantExpression) {
   EXPECT_EQ(constant->getName(), std::string_view("SCALE"));
 }
 
+// --- IEEE 1800-2023 19.8.1: scope of the sample() formals ----------------
+
+// The expression shall refer to the formal of sample(), not to the module variable of the same name.
+static void expectSampleFormal(const hldb::Any *expr, const hldb::Module *mod, std::string_view name) {
+  ASSERT_NE(findVariable(mod, name), nullptr) << name;
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_sample_scope");
+  ASSERT_NE(group, nullptr);
+  const hldb::Function *const sample = group->getCoverageEvent<hldb::Function>();
+  ASSERT_NE(sample, nullptr);
+  const hldb::IODecl *const formal = hldb::findByName<hldb::IODecl>(name, sample->getIODecls());
+  ASSERT_NE(formal, nullptr) << name;
+  EXPECT_EQ(getReferenced(expr), formal) << name;
+}
+
+// "The formal arguments of an overridden sample method shall be searched before the enclosing scope".
+// The module has variables with the same names: value, flag and enable.
+TEST_F(CovergroupDeclTest, SampleFormalsHideVariablesInCoverpoint) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("sample_scope_mod", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_sample_scope");
+  ASSERT_NE(group, nullptr);
+  const hldb::CoverPoint *const point = findCP(group->getStmts(), "cp_value");
+  ASSERT_NE(point, nullptr);
+  expectSampleFormal(point->getExpr(), mod, "value");
+  expectSampleFormal(point->getCondition(), mod, "enable");
+  ASSERT_NE(firstBin(point), nullptr);
+  expectSampleFormal(firstBin(point)->getCondition(), mod, "flag");
+}
+
+// 'cx_formals : cross value, flag iff (enable);'
+TEST_F(CovergroupDeclTest, SampleFormalsHideVariablesInCross) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("sample_scope_mod", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_sample_scope");
+  ASSERT_NE(group, nullptr);
+  const hldb::CoverCross *const cross = findCX(group->getStmts(), "cx_formals");
+  ASSERT_NE(cross, nullptr);
+  ASSERT_NE(cross->getCrossItems(), nullptr);
+  ASSERT_EQ(cross->getCrossItems()->size(), 2u);
+  expectSampleFormal(cross->getCrossItems()->at(0), mod, "value");
+  expectSampleFormal(cross->getCrossItems()->at(1), mod, "flag");
+  expectSampleFormal(cross->getCondition(), mod, "enable");
+}
+
+// A name that is not a formal of sample() is found in the enclosing scope. 'cp_outer : coverpoint outer_only;'
+TEST_F(CovergroupDeclTest, EnclosingScopeIsSearchedAfterSampleFormals) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("sample_scope_mod", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_sample_scope");
+  ASSERT_NE(group, nullptr);
+  const hldb::CoverPoint *const point = findCP(group->getStmts(), "cp_outer");
+  ASSERT_NE(point, nullptr);
+  ASSERT_NE(findVariable(mod, "outer_only"), nullptr);
+  EXPECT_EQ(getReferenced(point->getExpr()), findVariable(mod, "outer_only"));
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

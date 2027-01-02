@@ -653,3 +653,25 @@ module option_values_m;
     coverpoint v;
   endgroup
 endmodule
+
+// 19.8.1: formals that an overridden sample method cannot have.
+module sample_formals_m;
+  covergroup cg_sample_output with function sample(output int sampled_out);
+    coverpoint sampled_out;
+  endgroup
+  covergroup cg_sample_inout with function sample(inout int sampled_inout);
+    coverpoint sampled_inout;
+  endgroup
+  covergroup cg_same_name(int twice) with function sample(int twice, bit b);
+    coverpoint b;
+  endgroup
+endmodule
+
+// 19.8.1: a sample formal outside a coverpoint or a guard expression.
+module sample_context_m;
+  covergroup cg_sample_context with function sample(int sampled);
+    coverpoint sampled {
+      bins sampled_bound = {[0:sampled]};
+    }
+  endgroup
+endmodule

@@ -528,3 +528,21 @@ module options_mod(input logic clk);
     }
   endgroup
 endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.8.1: the formals of sample() hide the variables of the
+// module that have the same names.
+// -----------------------------------------------------------------
+module sample_scope_mod;
+  int value;
+  bit flag, enable;
+  int outer_only;
+
+  covergroup cg_sample_scope with function sample(bit flag, int value, bit enable);
+    cp_value : coverpoint value iff (enable) {
+      bins one = {1} iff (flag);
+    }
+    cp_outer : coverpoint outer_only;
+    cx_formals : cross value, flag iff (enable);
+  endgroup
+endmodule
