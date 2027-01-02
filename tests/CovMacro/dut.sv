@@ -23,3 +23,15 @@ module top();
         r = $get_coverage();
     end
 endmodule
+
+// IEEE 1800-2023 19.9: the coverage system tasks with a filename held in a variable.
+module coverage_tasks;
+    string filename;
+    real overall;
+
+    initial begin
+        $set_coverage_db_name(filename);
+        $load_coverage_db(filename);
+        overall = $get_coverage();
+    end
+endmodule
