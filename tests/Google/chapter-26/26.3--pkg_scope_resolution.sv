@@ -16,8 +16,8 @@
 
 /*
 :name: pkg_scope_resolution
-:description: a module uses a package type and function through the package scope resolution operator
-:tags: 26.3
+:description: a module uses a package type and function through the package scope resolution operator; declarations of a package referenced from another package and from a checker, by import and by fully resolved name; sequences, properties and checkers reached through explicit imports
+:tags: 26.3 26.2
 */
 
 package ComplexPkg;
@@ -34,4 +34,44 @@ endpackage
 module top;
   ComplexPkg::Complex a, b;
   ComplexPkg::Complex cout = ComplexPkg::mul(a, b);
+endmodule
+
+// Sec 26.2: declarations of a package referenced from another package and from a checker
+package p;
+  typedef logic [3:0] T;
+  parameter int W = 4;
+  function automatic int f(int x);
+    return x + 1;
+  endfunction
+  property pr(a);
+    a;
+  endproperty
+  sequence sq(a);
+    a;
+  endsequence
+  checker ck(logic a, logic clk);
+    assert property (@(posedge clk) a);
+  endchecker
+endpackage
+
+package q;
+  import p::W;
+  p::T qv;
+  int qi = p::f(W);
+endpackage
+
+checker uck(logic a, logic clk);
+  import p::*;
+  T cv;
+  int ci = p::f(W);
+  assert property (@(posedge clk) sq(a));
+endchecker
+
+module m(input logic clk, input logic a);
+  import p::sq;
+  import p::pr;
+  import p::ck;
+  assert property (@(posedge clk) sq(a));
+  assert property (@(posedge clk) pr(a));
+  ck c(a, clk);
 endmodule
