@@ -21,10 +21,10 @@ subclauses:
   status: Not applicable
 - clause: 31.3.1
   title: $setup
-  status: Not tested
+  status: Supported
 - clause: 31.3.2
   title: $hold
-  status: Not tested
+  status: Supported
 - clause: 31.3.3
   title: $setuphold
   status: Partially supported
@@ -32,10 +32,10 @@ subclauses:
   - BUG-3
 - clause: 31.3.4
   title: $removal
-  status: Not tested
+  status: Supported
 - clause: 31.3.5
   title: $recovery
-  status: Not tested
+  status: Supported
 - clause: 31.3.6
   title: $recrem
   status: Not tested
@@ -44,13 +44,13 @@ subclauses:
   status: Not tested
 - clause: 31.4.1
   title: $skew
-  status: Not tested
+  status: Supported
 - clause: 31.4.2
   title: $timeskew
   status: Not tested
 - clause: 31.4.3
   title: $fullskew
-  status: Not tested
+  status: Supported
 - clause: 31.4.4
   title: $width
   status: Partially supported
@@ -59,7 +59,7 @@ subclauses:
   - BUG-5
 - clause: 31.4.5
   title: $period
-  status: Not tested
+  status: Supported
 - clause: 31.4.6
   title: $nochange
   status: Partially supported
@@ -84,7 +84,7 @@ subclauses:
   - BUG-11
 - clause: '31.8'
   title: Vector signals in timing checks
-  status: Not tested
+  status: Supported
 - clause: '31.9'
   title: Negative timing checks
   status: Supported
@@ -113,17 +113,19 @@ requirements:
 - clause: '31.2'
   requirement: '"no system task can appear in a specify block"'
   asserted_by: []
-  hlc_reports: 'r13: $display("x"); in a specify block (line 4) gets [SNT:PA1510] 4:4: Syntax error: extraneous
-    input ''$'' expecting {''('', ''if'', ''specparam'', DOLLAR_SETUP, ... (token list cut); the $setup on line
-    3 gets no message'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-31/31--error_rules, suite SystemTaskInSpecifyTest: SystemTaskInSpecifyBlock'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 23:4: Syntax error. r13: $display("x"); in a specify block (line 4) gets [SNT:PA1510]
+    4:4: Syntax error: extraneous input ''$'' expecting {''('', ''if'', ''specparam'', DOLLAR_SETUP, ... (token list cut);
+    the $setup on line 3 gets no message'
+  status: Supported
 - clause: '31.2'
   requirement: '"no timing check can appear in procedural code"'
   asserted_by: []
-  hlc_reports: 'r01: initial $setup(d, posedge clk, 1); (line 5) gets [SNT:PA1510] 5:10: Syntax error: mismatched
-    input ''$setup'' expecting {POUND_POUND_DELAY, ... (token list cut); control: the same check in a specify block
-    (line 3) gets no message'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-31/31--error_rules, suite TimingCheckInInitialTest: TimingCheckInProceduralCode'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 22:10: Syntax error. r01: initial $setup(d, posedge clk, 1); (line 5) gets [SNT:PA1510]
+    5:10: Syntax error: mismatched input ''$setup'' expecting {POUND_POUND_DELAY, ... (token list cut); control: the same
+    check in a specify block (line 3) gets no message'
+  status: Supported
 - clause: '31.2'
   requirement: '"Reference events and data events shall only be detected by timing checks when their associated
     conditions are true."'
@@ -143,9 +145,10 @@ requirements:
 - clause: 31.3.1
   requirement: 'Syntax 31-3: $setup ( data_event , reference_event , timing_check_limit [ , [ notifier ] ] ) ;'
   asserted_by: []
-  hlc_reports: 'r11 line 4 $setup(d, posedge clk &&& en, 1, n);: a Tchk of vpiTchkType setup with 4 TchkTerms; no
-    message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: Setup'
+  hlc_reports: 'Tests: conditioned events are a separate row (31.7). r11 line 4 $setup(d, posedge clk &&& en, 1, n);: a
+    Tchk of vpiTchkType setup with 4 TchkTerms; no message'
+  status: Supported
 - clause: 31.3.1
   requirement: 'Table 31-1: the $setup limit is a "Non-negative constant expression"'
   asserted_by: []
@@ -160,9 +163,10 @@ requirements:
 - clause: 31.3.2
   requirement: 'Syntax 31-4: $hold ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
   asserted_by: []
-  hlc_reports: 'r11 line 5 $hold(posedge clk, d &&& (en == 1''b1), 1, n);: a Tchk of vpiTchkType hold with 4 TchkTerms;
-    no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: Hold'
+  hlc_reports: 'Tests: the model is as the tests expect. r11 line 5 $hold(posedge clk, d &&& (en == 1''b1), 1, n);: a Tchk
+    of vpiTchkType hold with 4 TchkTerms; no message'
+  status: Supported
 - clause: 31.3.2
   requirement: '"When the limit is zero, the $hold check shall never issue a violation."'
   asserted_by: []
@@ -186,9 +190,10 @@ requirements:
 - clause: 31.3.4
   requirement: 'Syntax 31-6: $removal ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
   asserted_by: []
-  hlc_reports: 'r11 line 7 $removal(posedge clr, posedge clk, 1, n);: a Tchk of vpiTchkType removal with 4 TchkTerms;
-    no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: RemovalAndRecovery'
+  hlc_reports: 'Tests: the model is as the tests expect. r11 line 7 $removal(posedge clr, posedge clk, 1, n);: a Tchk of
+    vpiTchkType removal with 4 TchkTerms; no message'
+  status: Supported
 - clause: 31.3.4
   requirement: '"When the limit is zero, the $removal check shall never issue a violation."'
   asserted_by: []
@@ -198,9 +203,10 @@ requirements:
   requirement: 'Syntax 31-7: $recovery ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] )
     ;'
   asserted_by: []
-  hlc_reports: 'r11 line 8 $recovery(posedge clr, posedge clk, 1, n);: a Tchk of vpiTchkType recovery with 4 TchkTerms;
-    no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: RemovalAndRecovery'
+  hlc_reports: 'Tests: the model is as the tests expect. r11 line 8 $recovery(posedge clr, posedge clk, 1, n);: a Tchk of
+    vpiTchkType recovery with 4 TchkTerms; no message'
+  status: Supported
 - clause: 31.3.5
   requirement: '"When the limit is zero, the $recovery check shall never issue a violation."'
   asserted_by: []
@@ -228,8 +234,10 @@ requirements:
 - clause: 31.4.1
   requirement: 'Syntax 31-9: $skew ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
   asserted_by: []
-  hlc_reports: 'r11 line 10 $skew(posedge clk, d, 1, n);: a Tchk of vpiTchkType skew with 4 TchkTerms; no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: Skew'
+  hlc_reports: 'Tests: the model is as the tests expect. r11 line 10 $skew(posedge clk, d, 1, n);: a Tchk of vpiTchkType
+    skew with 4 TchkTerms; no message'
+  status: Supported
 - clause: 31.4.1
   requirement: "\"Simultaneous transitions on the reference and data signals shall not cause $skew to report a timing\
     \ violation, even when the skew limit value is zero.\" \u2022 $skew waits for the data event and reports every\
@@ -254,9 +262,10 @@ requirements:
   requirement: $fullskew takes a reference event, a data event, two limits, then optional notifier, event_based_flag
     and remain_active_flag
   asserted_by: []
-  hlc_reports: 'r11 line 12 $fullskew(posedge clk, d, 1, 2, n, 1, 1);: a Tchk of vpiTchkType fullskew with 7 TchkTerms;
-    no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: Fullskew'
+  hlc_reports: 'Tests: the model is as the tests expect. r11 line 12 $fullskew(posedge clk, d, 1, 2, n, 1, 1);: a Tchk of
+    vpiTchkType fullskew with 7 TchkTerms; no message'
+  status: Supported
 - clause: 31.4.3
   requirement: '"A violation shall be reported immediately upon elapse of the time limit after the timestamp event
     if a timecheck event does not occur in this time, turning the timing check dormant."'
@@ -266,9 +275,11 @@ requirements:
 - clause: 31.4.4
   requirement: '"A compilation error shall occur if the reference event is not an edge specification." ($width)'
   asserted_by: []
-  hlc_reports: 'r02: $width(clk, 5, 0); (line 4) gets [SNT:PA1510] 4:11: Syntax error: mismatched input ''clk''
-    expecting {''posedge'', ''negedge'', ''edge''},; control: $width(posedge clk, 5, 0); (line 3) gets no message'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-31/31--error_rules, suite WidthNoEdgeTest: WidthReferenceWithoutEdge'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 23:11: Syntax error. r02: $width(clk, 5, 0); (line 4) gets [SNT:PA1510] 4:11:
+    Syntax error: mismatched input ''clk'' expecting {''posedge'', ''negedge'', ''edge''},; control: $width(posedge clk,
+    5, 0); (line 3) gets no message'
+  status: Supported
 - clause: 31.4.4
   requirement: '"It is permissible to not specify both the threshold and notifier arguments, making the default
     value for the threshold zero." The LRM lists $width ( negedge clr, lim ); under "Legal Calls"'
@@ -291,10 +302,11 @@ requirements:
 - clause: 31.4.5
   requirement: '"A compilation error shall occur if the reference event is not an edge specification." ($period)'
   asserted_by: []
-  hlc_reports: 'r03: $period(clk, 10); (line 4) gets [SNT:PA1510] 4:12: Syntax error: mismatched input ''clk'' expecting
-    {''posedge'', ''negedge'', ''edge''},; control: $period(posedge clk, 10); (line 3) gets no message. r11 line
-    13: a Tchk of vpiTchkType period with 3 TchkTerms'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-31/31--error_rules, suite PeriodNoEdgeTest: PeriodReferenceWithoutEdge'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 23:12: Syntax error. r03: $period(clk, 10); (line 4) gets [SNT:PA1510] 4:12:
+    Syntax error: mismatched input ''clk'' expecting {''posedge'', ''negedge'', ''edge''},; control: $period(posedge clk,
+    10); (line 3) gets no message. r11 line 13: a Tchk of vpiTchkType period with 3 TchkTerms'
+  status: Supported
 - clause: 31.4.6
   requirement: '"The reference event can be specified with the posedge or the negedge keyword, but the edge-control
     specifiers (see 31.5) cannot be used."'
@@ -326,9 +338,10 @@ requirements:
 - clause: '31.5'
   requirement: 'Footnote 38: "Embedded spaces are illegal."'
   asserted_by: []
-  hlc_reports: 'r07: edge [0 1] (line 4) gets [SNT:PA1510] 4:22: Syntax error: extraneous input ''1'' expecting
-    {'','', '']''},'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-31/31--error_rules, suite EdgeDescriptorSpaceTest: SpaceInsideEdgeDescriptor'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 23:22: Syntax error. r07: edge [0 1] (line 4) gets [SNT:PA1510] 4:22: Syntax
+    error: extraneous input ''1'' expecting {'','', '']''},'
+  status: Supported
 - clause: '31.5'
   requirement: '"The edge-control specifiers can be used to control events in timing checks based on specific edge
     transitions between 0, 1, and x."'
@@ -350,8 +363,10 @@ requirements:
   requirement: '"The notifier is an optional argument to all system timing checks and can be omitted from the timing
     check call without adversely affecting its operation."'
   asserted_by: []
-  hlc_reports: 'r11: line 16 has no notifier and the other 12 checks have one; no message'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingChecksLegalTest: Setup, SetupholdLimitsOnly, Skew'
+  hlc_reports: 'Tests: checks without a notifier and with an empty notifier position. r11: line 16 has no notifier and the
+    other 12 checks have one; no message'
+  status: Supported
 - clause: '31.6'
   requirement: '"Every timing check can include an optional notifier that toggles whenever the timing check detects
     a violation." (31.2)'
@@ -385,9 +400,10 @@ requirements:
     \ as a single timing check where the transition of one or more bits of a vector is considered a single transition\
     \ of that vector.\""
   asserted_by: []
-  hlc_reports: 'r11 line 16 $setup(v, edge [01, 10, 0x] clk, 1); with input [3:0] v: one Tchk; the single-transition
-    rule is run time'
-  status: Not tested
+  asserted_note: 'hlc/SpecifyBlock/SpecifyBlock, suite TimingCheckEventsLegalTest: VectorSignal'
+  hlc_reports: 'Tests: vector signal accepted and bound; single-transition rule is run time. r11 line 16 $setup(v, edge
+    [01, 10, 0x] clk, 1); with input [3:0] v: one Tchk; the single-transition rule is run time'
+  status: Supported
 - clause: '31.9'
   requirement: '"Both the $setuphold and $recrem timing checks can accept negative values when the negative timing
     check option is enabled."'
