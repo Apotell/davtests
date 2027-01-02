@@ -214,9 +214,12 @@ requirements:
   status: Not tested
 - clause: '24.3'
   requirement: '"Type and data declarations within the program are local to the program scope and have static lifetime."'
-  asserted_by: []
-  hlc_reports: Run-time behaviour; no repro written
-  status: Not tested
+  asserted_by:
+  - 24.3--program_lifetime_automatic
+  asserted_note: 24.3--program_lifetime_automatic (DeclarationsAreLocalToProgram, VariablesAreStatic, ProgramIsAutomatic,
+    CompilesWithoutErrors)
+  hlc_reports: 'No message. Tests: typedef and variables parented to the program and static in an automatic program.'
+  status: Supported
 - clause: '24.3'
   requirement: '"References to program signals from outside any program block shall be an error."'
   asserted_by:
@@ -314,10 +317,16 @@ requirements:
 - clause: '24.6'
   requirement: '"The set of program definitions and instances define a space of program-wide data, tasks, and functions
     that is accessible only to programs."'
-  asserted_by: []
-  hlc_reports: 'Data: BUG-4 (row of 24.3 on program signals). Tasks and functions of an anonymous program: r21 reports
-    CP3067 for the module''s calls (row of 24.5); for a named program BUG-6'
-  status: Not tested
+  asserted_by:
+  - 24.5--program_err_module_calls_program_task
+  asserted_note: 24.5--program_err_module_calls_program_task (ReportsTaskCallFromModule)
+  hlc_reports: 'Tests expect: [ERR:CP3067] 35:11: "pause" is declared in an anonymous program and can be used only in a
+    program. Tests: task call from a module reported (pass); class use from a module skipped; data part BUG-4. Skipped case
+    ReportsClassUseFromModule: HLC accepts module top declaring a variable of class item, which is declared in an anonymous
+    program; the items of an anonymous program are accessible only to programs (IEEE 1800-2023 Sec 24.6). Fix pending. Data:
+    BUG-4 (row of 24.3 on program signals). Tasks and functions of an anonymous program: r21 reports CP3067 for the module''s
+    calls (row of 24.5); for a named program BUG-6'
+  status: Partially supported
   findings:
   - BUG-4
   - BUG-6
