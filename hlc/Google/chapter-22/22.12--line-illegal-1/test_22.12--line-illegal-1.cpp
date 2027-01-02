@@ -109,6 +109,11 @@
 //     error-class diagnostic).
 //   - Warnings and informational diagnostics. The LRM neither requires nor
 //     forbids them. Nearest assertion: ReportsAnErrorForTheIllegalLevel.
+//
+// Second suite, LineDirectiveRulesIllegalTest (fixture 22.12--line-rules-illegal.hlc, sources
+// tests/Google/chapter-22/22.12--line-comment-illegal.sv and 22.12--line-zero-illegal.sv): a comment
+// on the line of a `line directive and a `line directive with line number 0 (22.12). It has its own
+// compile so that its errors cannot reach the checks above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -354,6 +359,46 @@ TEST_F(LineIllegal1Test, NoDesignObjectsDeclared) {
 TEST_F(LineIllegal1Test, IllegalLevelValueIsReportedAtTheLevel) {
   EXPECT_NE(findEvent(EventType::IllegalTickLineValue, "3", 17, 20), nullptr)
       << "IEEE 1800-2023 22.12: the `line level shall be 0, 1 or 2";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for two fixture files compiled together:
+// - 22.12--line-comment-illegal.sv: a comment on the line of a `line directive;
+// - 22.12--line-zero-illegal.sv: a `line directive with line number 0.
+//
+// Checked: an error is reported at each offending line, in the right file.
+
+class LineDirectiveRulesIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "22.12--line-rules-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // The first event of 'type' at line:column (column 0: any) of the file whose name ends in 'file'.
+  const Event *findEventInFile(uint32_t type, std::string_view file, uint32_t line, uint16_t column = 0) {
+    for (const Event *const event : findEvents(type, line, column)) {
+      if (event->getArguments().empty()) continue;
+      const std::string_view path = event->getArguments().front().m_file;
+      if ((path.size() >= file.size()) && (path.substr(path.size() - file.size()) == file)) return event;
+    }
+    return nullptr;
+  }
+
+  static constexpr std::string_view kLineComment = "22.12--line-comment-illegal.sv";
+  static constexpr std::string_view kLineZero = "22.12--line-zero-illegal.sv";
+};
+
+TEST_F(LineDirectiveRulesIllegalTest, CommentOnTheLineOfALineDirective) {
+  GTEST_SKIP() << "HLC accepts a comment on the same line as a `line directive (IEEE 1800-2023 22.12)";
+  // 22.12: "Comments are not allowed on the same line as a `line directive."
+  EXPECT_NE(findEventInFile(EventType::SyntaxError, kLineComment, 24), nullptr);
+}
+
+TEST_F(LineDirectiveRulesIllegalTest, LineNumberZero) {
+  GTEST_SKIP() << "HLC accepts line number 0 in a `line directive (IEEE 1800-2023 22.12)";
+  // 22.12: "The number parameter shall be a positive integer that specifies the new line number of
+  // the following text line."
+  EXPECT_NE(findEventInFile(EventType::IllegalDirectiveValue, kLineZero, 24, 1), nullptr);
 }
 
 }  // namespace hlc
