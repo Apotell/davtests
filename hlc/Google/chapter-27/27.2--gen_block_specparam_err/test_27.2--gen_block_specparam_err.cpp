@@ -17,9 +17,19 @@
 // IEEE 1800-2023 Sec 27.2: "A generate block may not contain ... specparam declarations". Line
 // 26, 'specparam d = 1;', is inside generate block g.
 // Source: tests/Google/chapter-27/27.2--gen_block_specparam_err.sv
+//
+// Suite GenItemModuleItemErrTest, compiling 27.3--gen_item_module_item_err.hlc:
+// IEEE 1800-2023 Sec 27.3, footnote 35 of Syntax 27-1: "Within a module_declaration, except when
+// also within an interface_declaration, it shall only be legal for a generate_item to be a
+// module_or_generate_item." A timeunits_declaration and a module_declaration are module items
+// (non_port_module_item, A.1.4) but not module_or_generate_items, so neither may appear in a
+// generate block: the timeunit declaration on line 25 (if-generate block of m_tu) and the nested
+// module declaration on line 31 (loop generate block of m_nested) do not follow the grammar.
+// Source: tests/Google/chapter-27/27.3--gen_item_module_item_err.sv
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -88,6 +98,22 @@ TEST_F(GenBlockSpecparamErrTest, SourceIsModeled) {
 
   ASSERT_NE(gi->getStmt<hldb::GenBlock>(), nullptr);
   EXPECT_EQ(gi->getStmt<hldb::GenBlock>()->getName(), std::string_view("g"));
+}
+
+class GenItemModuleItemErrTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "27.3--gen_item_module_item_err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(GenItemModuleItemErrTest, TimeunitInGenerateBlock) {
+  // timeunit 1ns; inside begin : g ... end
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 4), nullptr);
+}
+
+TEST_F(GenItemModuleItemErrTest, NestedModuleInLoopGenerateBlock) {
+  // module inner; endmodule inside the loop generate block g
+  EXPECT_NE(findEvent(EventType::ParseError, 31, 4), nullptr);
 }
 
 }  // namespace hlc
