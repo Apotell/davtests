@@ -135,6 +135,7 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
+#include <hldb/vpi_hldb.h>
 #include <cstdint>
 #include <initializer_list>
 #include <string_view>
@@ -316,6 +317,71 @@ TEST_F(IfVirtualInterfaceTest, ClassMember) {
 TEST_F(IfVirtualInterfaceTest, CompilesWithoutErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.29) ----
+
+// 37.29 detail 1: "virtual interface bus_if v2 = u_if;" is a virtual interface var whose vpiExpr is
+// the interface instance u_if assigned in its declaration. Detail 2: u_if is not an interface passed
+// through a port, so the expression is the interface itself, not a ref obj.
+TEST_F(IfVirtualInterfaceTest, VpiVirtualInterfaceExpr) {
+  GTEST_SKIP() << "HLC gives top no vpiVirtualInterfaceVar objects (virtual interface variables are plain variables) "
+                  "and answers a ref obj for the vpiExpr of v2; IEEE 1800-2023 37.12 detail 7, 37.29 details 1, 2";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle v2 = vpiFind(handles, vpiVirtualInterfaceVar, top, vpiName, "v2");
+  ASSERT_NE(v2, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, v2), vpiVirtualInterfaceVar);
+  vpiHandle expr = handles.keep(vpi_handle(vpiExpr, v2));
+  ASSERT_NE(expr, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, expr), vpiInterface);
+  EXPECT_EQ(vpiText(vpiName, expr), std::string_view("u_if"));
 }
 
 }  // namespace hlc

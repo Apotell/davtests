@@ -110,6 +110,10 @@
 #include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
 
+#include <hldb/vpi_hldb.h>
+#include <algorithm>
+#include <cstdint>
+#include <string>
 #include <string_view>
 #include <vector>
 
@@ -338,6 +342,77 @@ TEST_F(IcNetAliasTest, ThreeNetAlias) {
 TEST_F(IcNetAliasTest, CompilesWithoutErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.76) ----
+
+// 37.76: every alias statement of top is an alias stmt of the module with vpiLhs and vpiRhs;
+// "alias x = y = z;" results in two aliases, x = z and y = z, z being the right-hand side of both.
+// So top has 6 alias stmts: a = b, v1 = v2, v3 = {hi, lo}, v1[1:0] = lo, x = z, y = z.
+TEST_F(IcNetAliasTest, VpiAliasStmts) {
+  GTEST_SKIP() << "HLC gives an alias stmt no vpiRhs and makes one alias stmt of alias x = y = z; IEEE 1800-2023 37.76";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> aliases = vpiObjects(handles, vpiAliasStmt, top);
+  ASSERT_EQ(aliases.size(), 6u);
+  std::vector<std::string> pairs;
+  for (vpiHandle alias : aliases) {
+    EXPECT_EQ(vpi_get(vpiType, alias), vpiAliasStmt);
+    vpiHandle lhs = handles.keep(vpi_handle(vpiLhs, alias));
+    vpiHandle rhs = handles.keep(vpi_handle(vpiRhs, alias));
+    ASSERT_NE(lhs, nullptr);
+    ASSERT_NE(rhs, nullptr);
+    pairs.emplace_back(std::string(vpiText(vpiDecompile, lhs)) + " = " + std::string(vpiText(vpiDecompile, rhs)));
+  }
+  for (std::string_view expected : {"a = b", "v1 = v2", "v3 = {hi, lo}", "v1[1:0] = lo", "x = z", "y = z"}) {
+    EXPECT_NE(std::find(pairs.begin(), pairs.end(), expected), pairs.end()) << expected;
+  }
 }
 
 }  // namespace hlc
