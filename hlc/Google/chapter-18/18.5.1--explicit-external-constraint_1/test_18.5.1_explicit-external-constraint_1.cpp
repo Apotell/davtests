@@ -26,7 +26,8 @@
 // IEEE 1800-2023 Sec 18.5.1: "If the explicit form of constraint prototype is used, it shall be an
 // error if no corresponding external constraint block is provided." c is reported as an illegal
 // constraint at its prototype; the class keeps c as a prototype (no constraint items).
-// The classes after it have illegal operands and operators in constraints (Sec 18.3, 18.5.5 and 18.5.6).
+// The classes after it have illegal operands and operators in constraints (Sec 18.3, 18.5.5 and 18.5.6) and
+// illegal foreach constraints (Sec 18.5.7.1).
 // Arguments: 18.5.1--explicit-external-constraint_1.hlc
 
 #include <hlc/Events/EventType.h>
@@ -138,6 +139,43 @@ TEST_F(ExplicitExternalConstraint1Test, IfConditionOfNonIntegralType) {
                   "should report the type per IEEE 1800-2023 Sec 18.5.6. Fix pending.";
   EXPECT_TRUE(hasConstraintOperandErrorAt(54)) << "string";
   EXPECT_TRUE(hasConstraintOperandErrorAt(55)) << "chandle";
+}
+
+// IEEE 1800-2023 Sec 18.5.7.1: "The number of loop variables shall not exceed the number of dimensions of the array
+// variable."
+TEST_F(ExplicitExternalConstraint1Test, MoreLoopVariablesThanDimensions) {
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "j", 65, 38), nullptr) << "int a[4]";
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "k", 66, 45), nullptr) << "int m[2][3]";
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "j", 67, 46), nullptr) << "int d[]";
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "j", 68, 45), nullptr) << "bit [3:0] p";
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "k", 69, 47), nullptr) << "bit [1:0] pa[3]";
+}
+
+// The same rule with an empty loop variable, which stands for a dimension too.
+TEST_F(ExplicitExternalConstraint1Test, MoreLoopVariablesWithEmptyOne) {
+  GTEST_SKIP() << "HLC accepts 'foreach (a[, j])' for 'int a[4]': it does not count the empty loop variable; it should "
+                  "report j, as a has one dimension, per IEEE 1800-2023 Sec 18.5.7.1. Fix pending.";
+  EXPECT_FALSE(findEvents(EventType::IllegalLoopVariable, 70).empty());
+}
+
+// IEEE 1800-2023 Sec 18.5.7.1: "It shall be an error for any loop variable to have the same identifier as the array."
+TEST_F(ExplicitExternalConstraint1Test, LoopVariableNamedLikeArray) {
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "a", 71, 35), nullptr) << "foreach (a[a])";
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "m", 72, 45), nullptr) << "foreach (m[i, m])";
+}
+
+// IEEE 1800-2023 Sec 18.5.7.1: "The scope of each loop variable is the foreach constraint construct, including its
+// constraint_set."
+TEST_F(ExplicitExternalConstraint1Test, LoopVariableOutsideForeach) {
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "n", 73, 54), nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.7.1: the argument "designates any type of packed or unpacked array".
+TEST_F(ExplicitExternalConstraint1Test, ForeachOverScalar) {
+  GTEST_SKIP() << "HLC accepts 'foreach (one[i])' with 'bit one', and a real variable too; it should report that the "
+                  "variable is not an array per IEEE 1800-2023 Sec 18.5.7.1. Fix pending.";
+  EXPECT_TRUE(!findEvents(EventType::IllegalLoopVariable, 74).empty() || hasConstraintOperandErrorAt(74)) << "bit";
+  EXPECT_TRUE(!findEvents(EventType::IllegalLoopVariable, 75).empty() || hasConstraintOperandErrorAt(75)) << "real";
 }
 
 }  // namespace hlc

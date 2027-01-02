@@ -54,3 +54,23 @@ class if_condition_C;
   constraint if_string { if (s) b > 0; }
   constraint if_chandle { if (ch) b > 0; else b < 0; }
 endclass
+
+// 18.5.7.1: not more loop variables than dimensions, none named like the array, none used outside the foreach.
+class foreach_C;
+  rand int x, a[4], m[2][3], d[];
+  rand bit [3:0] p;
+  rand bit [1:0] pa[3];
+  rand bit one;
+  rand real r;
+  constraint fe_over { foreach (a[i, j]) x > 0; }
+  constraint fe_over_two { foreach (m[i, j, k]) x > 0; }
+  constraint fe_over_dynamic { foreach (d[i, j]) x > 0; }
+  constraint fe_over_packed { foreach (p[i, j]) x > 0; }
+  constraint fe_over_both { foreach (pa[i, j, k]) x > 0; }
+  constraint fe_over_empty { foreach (a[, j]) x > 0; }
+  constraint fe_name { foreach (a[a]) x > 0; }
+  constraint fe_name_second { foreach (m[i, m]) x > 0; }
+  constraint fe_scope { foreach (a[n]) a[n] > 0; x > n; }
+  constraint fe_bit { foreach (one[i]) x > 0; }
+  constraint fe_real { foreach (r[i]) x > 0; }
+endclass
